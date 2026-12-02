@@ -234,11 +234,24 @@ export default function Home() {
   const [failedTechIcons, setFailedTechIcons] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}projects.json`)
-      .then(res => res.json())
-      .then(data => {
+    // retry on a flaky connection (up to 3 tries) so the portfolio list is not left empty
+    const loadProjects = async (tries = 3): Promise<unknown> => {
+      for (let i = 0; i < tries; i++) {
+        try {
+          const res = await fetch(`${import.meta.env.BASE_URL}projects.json`, i ? { cache: 'reload' } : undefined);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (e) {
+          if (i === tries - 1) throw e;
+          await new Promise(ok => setTimeout(ok, 700 * (i + 1)));
+        }
+      }
+      return [];
+    };
+    loadProjects()
+      .then((data) => {
         const normalized = Array.isArray(data)
-          ? data.map((app) => ({
+          ? (data as any[]).map((app) => ({
               ...app,
               icon: resolveMediaUrl(app.icon),
               screenshot: resolveMediaUrl(app.screenshot)

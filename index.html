@@ -1,6 +1,28 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      // A lazily loaded page chunk can fail (flaky network, or a new deploy replaced the file while the tab was open).
+      // Reload once so the visitor gets a working page instead of a blank one; the guard prevents a reload loop.
+      addEventListener('vite:preloadError', function (e) {
+        try {
+          var k = 'chunk-reload', t = +sessionStorage.getItem(k) || 0;
+          if (Date.now() - t < 60000) {
+            // already reloaded once and it still fails: say so instead of leaving a blank page
+            if (!document.getElementById('load-fail')) {
+              var d = document.createElement('div'); d.id = 'load-fail';
+              d.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#fff;color:#111;font:16px/1.5 system-ui,sans-serif';
+              d.innerHTML = '<div><p style="font-size:20px;font-weight:700;margin:0 0 8px">This page could not load</p><p style="margin:0 0 16px">Please check your connection and try again.</p><a href="" onclick="location.reload();return false" style="color:#0A7A3F;font-weight:600">Reload page</a></div>';
+              document.body.appendChild(d);
+            }
+            return;
+          }
+          sessionStorage.setItem(k, String(Date.now()));
+          e.preventDefault();
+          location.reload();
+        } catch (_) {}
+      });
+    </script>
     <!-- Google tag (gtag.js) -->
     <script>
       // gtag.js loads on the first user interaction, or 5 s after the load event (when idle),
