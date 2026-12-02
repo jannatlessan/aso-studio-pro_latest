@@ -1,3 +1,4 @@
+import { displayImage } from '../../lib/imageUrl';
 import { motion } from 'motion/react';
 import { Download, CheckCircle2, ChevronLeft, ExternalLink, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { Link, useParams, Navigate } from 'react-router-dom';
@@ -88,7 +89,9 @@ export default function AppDetail() {
                   {app.iconUrl && (
                   <div className="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 shadow-xl shadow-primary/20 shrink-0">
                     <img
-                      src={app.iconUrl}
+                      src={displayImage(app.iconUrl)}
+                      width={128}
+                      height={128}
                       alt={`${app.name} app icon`}
                       className="w-full h-full object-cover"
                     />
@@ -158,7 +161,9 @@ export default function AppDetail() {
             >
               <div className="relative rounded-3xl p-3 border border-white/15 bg-white/[0.03] shadow-2xl backdrop-blur-xl max-w-md w-full overflow-hidden">
                 <img
-                  src={app.featureUrl || app.iconUrl}
+                  src={displayImage(app.featureUrl || app.iconUrl)}
+                  width={800}
+                  height={app.featureUrl ? 400 : 800}
                   alt={`${app.name} graphic preview`}
                   className="w-full h-auto rounded-2xl object-cover border border-white/10"
                 />

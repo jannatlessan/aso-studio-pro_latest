@@ -66,7 +66,9 @@ export default function Stamppedia() {
             >
               <div className="w-48 h-48 md:w-64 md:h-64 rounded-3xl overflow-hidden shadow-2xl border border-white/20 p-2 bg-white/[0.03]">
                 <img
-                  src="https://raw.githubusercontent.com/jr270504/jrpc29092025/refs/heads/main/app_icon.png"
+                  src="/assets/microsaas/stamppedia/icon-512.webp"
+                  width={512}
+                  height={512}
                   alt="Stamppedia - AI Stamp Identifier App Icon"
                   className="w-full h-full object-cover rounded-2xl"
                 />
@@ -77,7 +79,9 @@ export default function Stamppedia() {
           {/* Main App Graphic */}
           <div className="w-full rounded-2xl overflow-hidden border border-white/10 shadow-2xl my-16 bg-[#0A0C0B]">
             <img
-              src="https://raw.githubusercontent.com/jr270504/jrpc29092025/refs/heads/main/stamp_pedia_graphic_main.png"
+              src="/assets/microsaas/stamppedia/graphic-1344.webp"
+              width={1344}
+              height={768}
               alt="Stamppedia - The Ultimate AI Stamp Identifier and Digital Collection App Interface"
               className="w-full h-auto object-cover"
             />
@@ -178,9 +182,9 @@ export default function Stamppedia() {
                 { title: 'Offline Access', description: 'View your collection even without an internet connection' },
               ].map((feature, idx) => (
                 <div key={idx} className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 space-y-3 hover:border-primary/30 transition-all">
-                  <h4 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-white">
                     {feature.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-white/50">{feature.description}</p>
                 </div>
               ))}

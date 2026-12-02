@@ -44,7 +44,7 @@ export default function Logo({ className = '', light = false }: LogoProps) {
             STUDIO
           </span>
         </div>
-        <span className="text-[10px] font-medium text-white/40 tracking-wider uppercase mt-1">
+        <span className="text-[10px] font-medium text-white/60 tracking-wider uppercase mt-1">
           Software & Mobile Apps
         </span>
       </div>

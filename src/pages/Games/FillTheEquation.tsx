@@ -175,7 +175,7 @@ function Board({
     <div className="relative select-none">
       {/* Target: the answer you start from. */}
       <div className="flex flex-col items-center pt-2">
-        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B958F]">Make</span>
+        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#667069]">Make</span>
         <span className="mt-1 font-mono text-5xl sm:text-6xl font-bold tabular-nums text-ink leading-none">{puzzle.target}</span>
       </div>
 
@@ -201,7 +201,7 @@ function Board({
                 {v ?? ''}
               </button>
               {i < puzzle.ops.length && (
-                <span className="shrink-0 w-4 sm:w-6 text-center font-sans text-xl sm:text-2xl font-bold text-[#8B958F]">{OP_GLYPH[puzzle.ops[i]]}</span>
+                <span className="shrink-0 w-4 sm:w-6 text-center font-sans text-xl sm:text-2xl font-bold text-[#667069]">{OP_GLYPH[puzzle.ops[i]]}</span>
               )}
             </div>
           );
@@ -212,7 +212,7 @@ function Board({
         {wrong !== null ? (
           <span className="text-[#B91C1C]">{wrong}</span>
         ) : (
-          <span className="text-[#8B958F]">{puzzle.ops.some((o) => o === '*' || o === '/') ? '× and ÷ first, then + and −' : 'Use each tile once'}</span>
+          <span className="text-[#667069]">{puzzle.ops.some((o) => o === '*' || o === '/') ? '× and ÷ first, then + and −' : 'Use each tile once'}</span>
         )}
       </p>
 

@@ -79,10 +79,13 @@ export default function PrivacyPolicy() {
 
             <section className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.015] p-6">
               <h2 className="text-xl font-bold text-white flex items-center gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" /> 3. Advertising
+                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" /> 3. Advertising and analytics
               </h2>
               <p className="leading-relaxed text-sm">
                 Pages other than the home page show ads served by the third-party ad network Adsterra. Ad networks may use cookies and similar technologies to show and measure ads, and to limit how often you see them. We do not give ad networks your files or tool inputs, which stay on your device. You can limit ad personalisation in your browser settings, but we ask visitors to allow ads on this site because they keep the tools free.
+              </p>
+              <p className="leading-relaxed text-sm">
+                To understand which pages and tools are useful, we use Google Analytics (visit counts, pages, device type, approximate location) and Microsoft Clarity (anonymous heatmaps and session recordings of taps and scrolls; text typed into fields is masked, and your files and tool inputs are not sent to us). Both load only after you first scroll, tap or press a key, and they set cookies. You can opt out of Google Analytics with Google&apos;s browser add-on at tools.google.com/dlpage/gaoptout, read how Clarity handles data at clarity.microsoft.com/terms, or block cookies and scripts in your browser; the tools keep working without them.
               </p>
             </section>
 

@@ -1,3 +1,4 @@
+import { displayImage } from '../lib/imageUrl';
 import React from 'react';
 import { motion } from 'motion/react';
 import { ExternalLink, ShieldCheck, FileText, Sparkles, ArrowUpRight } from 'lucide-react';
@@ -75,10 +76,14 @@ export default function MicroSaaS() {
                     {app.featureUrl && (
                       <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#0A0C0B] flex items-center justify-center">
                         <img 
-                          src={app.featureUrl} 
+                          src={displayImage(app.featureUrl)} 
                           alt={`${app.name} official feature banner`} 
+                          width={800}
+                          height={450}
                           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" 
-                          loading="lazy" 
+                          loading={idx < 3 ? 'eager' : 'lazy'}
+                          {...(idx < 3 ? { fetchPriority: 'high' as const } : {})}
+                          decoding="async"
                         />
                       </div>
                     )}
@@ -87,12 +92,12 @@ export default function MicroSaaS() {
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-4">
                           <div className="w-14 h-14 rounded-2xl overflow-hidden shadow-lg border border-white/15 shrink-0 bg-[#08080A]">
-                            <img src={app.iconUrl} alt={`${app.name} icon`} className="w-full h-full object-cover" loading="lazy" />
+                            <img src={displayImage(app.iconUrl)} alt={`${app.name} icon`} width={128} height={128} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                           </div>
                           <div>
-                            <h3 className="text-xl font-bold tracking-tight text-white group-hover:text-primary transition-colors">
+                            <h2 className="text-xl font-bold tracking-tight text-white group-hover:text-primary transition-colors">
                               {app.name}
-                            </h3>
+                            </h2>
                             <p className="text-primary text-xs font-semibold uppercase tracking-wider mt-0.5">
                               {app.subtitle}
                             </p>

@@ -375,7 +375,7 @@ export default function VideoToImages() {
                   <div>
                     <h3 className="text-xl font-bold text-ink mb-2">Upload Video</h3>
                     <p className="text-sm text-[#55605B] font-medium">Drag & drop your file here, or click to browse</p>
-                    <p className="text-xs text-[#8B958F] mt-2 font-mono">Supports MP4, WebM, MOV</p>
+                    <p className="text-xs text-[#667069] mt-2 font-mono">Supports MP4, WebM, MOV</p>
                   </div>
                 </div>
               </div>
@@ -422,7 +422,7 @@ export default function VideoToImages() {
                       >
                         <XCircle className="w-3 h-3" /> Cancel Extraction
                       </button>
-                      <p className="text-[10px] text-amber-600 font-bold uppercase tracking-widest leading-relaxed flex items-center justify-center gap-1.5">
+                      <p className="text-[10px] text-amber-700 font-bold uppercase tracking-widest leading-relaxed flex items-center justify-center gap-1.5">
                         <ShieldCheck className="w-3 h-3" /> Please do not close or refresh this tab
                       </p>
                     </div>
@@ -494,7 +494,7 @@ export default function VideoToImages() {
                     </button>
                   )}
                   {processState === 'idle' && (
-                    <p className={`text-[10px] text-center font-bold uppercase tracking-widest -mt-4 ${exceedsCap ? 'text-red-600' : 'text-[#8B958F]'}`}>
+                    <p className={`text-[10px] text-center font-bold uppercase tracking-widest -mt-4 ${exceedsCap ? 'text-red-600' : 'text-[#667069]'}`}>
                       {estimatedFrames < 1
                         ? 'Adjust the time range or rate to extract at least 1 frame'
                         : exceedsCap
@@ -575,7 +575,7 @@ export default function VideoToImages() {
                             if (videoRef.current) videoRef.current.currentTime = v;
                           }} className="w-full accent-primary" />
                         </div>
-                        <p className="text-[10px] text-[#8B958F] text-center uppercase tracking-widest font-mono pt-2 border-t border-black/10">Length: {(endTime - startTime).toFixed(1)}s</p>
+                        <p className="text-[10px] text-[#667069] text-center uppercase tracking-widest font-mono pt-2 border-t border-black/10">Length: {(endTime - startTime).toFixed(1)}s</p>
                       </div>
                     </div>
                   )}
@@ -596,7 +596,7 @@ export default function VideoToImages() {
                           className="w-full bg-white border border-black/10 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-primary transition-colors"
                           placeholder="my-video-frames"
                         />
-                        <p className="text-[10px] text-[#8B958F] text-right font-mono mt-1">{sanitizeName(exportName)}-0001.{ext}</p>
+                        <p className="text-[10px] text-[#667069] text-right font-mono mt-1">{sanitizeName(exportName)}-0001.{ext}</p>
                       </div>
                     </div>
                   )}

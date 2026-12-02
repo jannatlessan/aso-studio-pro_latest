@@ -265,7 +265,7 @@ export default function GifViewer() {
                 <div>
                   <h3 className="text-xl font-bold text-ink mb-2">Upload GIF Animation</h3>
                   <p className="text-sm text-[#55605B] font-medium">Drag & drop your file here, or click to browse</p>
-                  <p className="text-xs text-[#8B958F] mt-2 font-mono">Strictly requires .gif format</p>
+                  <p className="text-xs text-[#667069] mt-2 font-mono">Strictly requires .gif format</p>
                 </div>
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function GifViewer() {
             </div>
 
             <div className="pt-4 border-t border-black/10">
-              <p className="text-[10px] text-amber-600 font-bold uppercase tracking-widest leading-relaxed flex items-center justify-center gap-1.5">
+              <p className="text-[10px] text-amber-700 font-bold uppercase tracking-widest leading-relaxed flex items-center justify-center gap-1.5">
                 <ShieldCheck className="w-3 h-3" /> Please do not close or refresh this tab
               </p>
             </div>
@@ -331,7 +331,7 @@ export default function GifViewer() {
                    </div>
                    <div className="p-4 bg-mint border border-primary/20 rounded-xl space-y-4">
                       <div className="space-y-1">
-                        <label className="text-[10px] font-bold uppercase tracking-widest text-[#8B958F]">Export Filename</label>
+                        <label className="text-[10px] font-bold uppercase tracking-widest text-[#667069]">Export Filename</label>
                         <input
                           type="text"
                           value={exportName}

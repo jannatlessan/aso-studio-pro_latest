@@ -239,7 +239,7 @@ function Board({ puzzle, onSolved }: { puzzle: CrossPuzzle; onSolved: (slips: nu
           const mono = 'font-mono';
           if (cell.kind === 'op' || cell.kind === 'eq') {
             return (
-              <div key={k} className={`${base} ${size} font-sans ${hl ? 'text-ink' : 'text-[#8B958F]'}`}>
+              <div key={k} className={`${base} ${size} font-sans ${hl ? 'text-ink' : 'text-[#667069]'}`}>
                 {cell.kind === 'op' ? OP_GLYPH[cell.op] : '='}
               </div>
             );

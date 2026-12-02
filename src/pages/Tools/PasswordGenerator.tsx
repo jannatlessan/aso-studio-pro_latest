@@ -81,7 +81,7 @@ export default function PasswordGenerator() {
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <button onClick={handleBackClick} className="flex items-center gap-3 group text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
             <ChevronLeft className="w-5 h-5" />
-            <span className="font-bold tracking-wider text-sm uppercase hidden sm:inline">{isToolUsed ? 'Password Generator' : 'Back to Tools'}</span>
+            <span className="font-bold tracking-wider text-sm uppercase sr-only sm:not-sr-only">{isToolUsed ? 'Password Generator' : 'Back to Tools'}</span>
           </button>
           <div className="flex items-center gap-2 text-primary">
             <Lock className="w-5 h-5" />
@@ -95,7 +95,7 @@ export default function PasswordGenerator() {
         <div className="max-w-xl w-full space-y-8">
           <div className="space-y-4 text-center">
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-ink">Secure & Random</h1>
-            <p className="text-[#8B958F] text-sm max-w-md mx-auto leading-relaxed">
+            <p className="text-[#667069] text-sm max-w-md mx-auto leading-relaxed">
               Generate strong passwords instantly to keep your accounts secure. All generation happens locally in your browser.
             </p>
           </div>

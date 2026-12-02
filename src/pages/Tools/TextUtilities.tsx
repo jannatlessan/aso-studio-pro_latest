@@ -74,7 +74,7 @@ export default function TextUtilities() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <button onClick={handleBackClick} className="flex items-center gap-3 group text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
             <ChevronLeft className="w-5 h-5" />
-            <span className="font-bold tracking-wider text-sm uppercase hidden sm:inline">{isToolUsed ? 'Text Utilities' : 'Back to Tools'}</span>
+            <span className="font-bold tracking-wider text-sm uppercase sr-only sm:not-sr-only">{isToolUsed ? 'Text Utilities' : 'Back to Tools'}</span>
           </button>
           <div className="flex items-center gap-2 text-primary">
             <Type className="w-5 h-5" />
@@ -89,7 +89,7 @@ export default function TextUtilities() {
 
           <div className="space-y-1">
              <h1 className="text-2xl font-black tracking-tight text-ink">String & Text Manipulations</h1>
-             <p className="text-[#8B958F] text-xs">Instantly count characters and modify text casing and formatting.</p>
+             <p className="text-[#667069] text-xs">Instantly count characters and modify text casing and formatting.</p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
@@ -100,7 +100,7 @@ export default function TextUtilities() {
                { label: "Lines", value: lineCount },
              ].map((stat, i) => (
                 <div key={i} className="glass-panel p-4 rounded-xl flex flex-col gap-2 items-center justify-center text-center bg-white border border-black/10 shadow-sm shadow-black/[0.02]">
-                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#8B958F]">{stat.label}</span>
+                   <span className="text-[10px] font-bold uppercase tracking-widest text-[#667069]">{stat.label}</span>
                    <span className="text-3xl font-black text-primary">{stat.value}</span>
                 </div>
              ))}
@@ -118,10 +118,10 @@ export default function TextUtilities() {
                 <button onClick={handleBase64Decode} className="px-3 py-1.5 hover:bg-black/[0.04] text-[#55605B] hover:text-ink rounded transition-colors text-xs font-bold flex items-center gap-1">Decode 64</button>
 
                 <div className="ml-auto flex items-center gap-2">
-                   <button onClick={clearAll} className="p-2 hover:bg-black/[0.04] text-[#8B958F] hover:text-red-600 rounded transition-colors" title="Clear">
+                   <button onClick={clearAll} className="p-2 hover:bg-black/[0.04] text-[#667069] hover:text-red-600 rounded transition-colors" title="Clear">
                      <Trash2 className="w-4 h-4" />
                    </button>
-                   <button onClick={copyToClipboard} className="p-2 hover:bg-mint text-[#8B958F] hover:text-primary rounded transition-colors" title="Copy">
+                   <button onClick={copyToClipboard} className="p-2 hover:bg-mint text-[#667069] hover:text-primary rounded transition-colors" title="Copy">
                      {copied ? <Check className="w-4 h-4 text-primary" /> : <Copy className="w-4 h-4" />}
                    </button>
                 </div>

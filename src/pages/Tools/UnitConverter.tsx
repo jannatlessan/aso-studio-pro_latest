@@ -87,7 +87,7 @@ export default function UnitConverter() {
         <div className="glass-panel p-6 md:p-10 rounded-3xl border border-black/10 bg-white shadow-sm shadow-black/[0.02] space-y-8">
            <div>
               <label className="text-[#55605B] font-bold uppercase text-sm mb-3 block">Measurement Category</label>
-              <select value={category} onChange={e => {
+              <select aria-label="Measurement category" value={category} onChange={e => {
                 const c = e.target.value;
                 setCategory(c);
                 setUnit1(Object.keys(units[c])[0]);
@@ -99,8 +99,8 @@ export default function UnitConverter() {
 
            <div className="flex flex-col md:flex-row gap-6 items-center">
               <div className="flex-1 w-full space-y-3">
-                 <input type="number" value={val1} onChange={e=>setVal1(e.target.value)} className="w-full bg-[#F6F8F7] border border-black/10 rounded-xl p-4 text-ink text-xl focus:border-primary outline-none" />
-                 <select value={unit1} onChange={e=>setUnit1(e.target.value)} className="w-full bg-transparent border border-black/10 rounded-xl p-3 text-ink focus:border-primary outline-none">
+                 <input type="number" aria-label="Value to convert" value={val1} onChange={e=>setVal1(e.target.value)} className="w-full bg-[#F6F8F7] border border-black/10 rounded-xl p-4 text-ink text-xl focus:border-primary outline-none" />
+                 <select aria-label="From unit" value={unit1} onChange={e=>setUnit1(e.target.value)} className="w-full bg-transparent border border-black/10 rounded-xl p-3 text-ink focus:border-primary outline-none">
                     {availableUnits.map(u => <option key={u} value={u} className="text-sm">{u.toUpperCase()}</option>)}
                  </select>
               </div>
@@ -115,7 +115,7 @@ export default function UnitConverter() {
                  <div className="w-full bg-[#F6F8F7] border border-black/10 rounded-xl p-4 text-primary font-black text-xl overflow-hidden text-ellipsis whitespace-nowrap">
                    {formatAns}
                  </div>
-                 <select value={unit2} onChange={e=>setUnit2(e.target.value)} className="w-full bg-transparent border border-black/10 rounded-xl p-3 text-ink focus:border-primary outline-none">
+                 <select aria-label="To unit" value={unit2} onChange={e=>setUnit2(e.target.value)} className="w-full bg-transparent border border-black/10 rounded-xl p-3 text-ink focus:border-primary outline-none">
                     {availableUnits.map(u => <option key={u} value={u} className="text-sm">{u.toUpperCase()}</option>)}
                  </select>
               </div>

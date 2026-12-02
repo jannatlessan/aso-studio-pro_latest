@@ -474,7 +474,7 @@ export default function BulkImageEnhancer() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <button onClick={handleBackClick} className="flex items-center gap-3 group text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
             <ChevronLeft className="w-5 h-5" />
-            <span className="font-bold tracking-wider text-sm uppercase hidden sm:inline">{isToolUsed ? 'Image Enhancer' : 'Back to Tools'}</span>
+            <span className="font-bold tracking-wider text-sm uppercase sr-only sm:not-sr-only">{isToolUsed ? 'Image Enhancer' : 'Back to Tools'}</span>
           </button>
           <div className="flex items-center gap-2 text-primary">
             <Sparkles className="w-5 h-5" />
@@ -508,7 +508,7 @@ export default function BulkImageEnhancer() {
                   </button>
                 )
               })}
-              {history.length === 0 && <div className="text-center p-8 text-[#8B958F] text-xs font-bold uppercase tracking-widest">No history recorded yet.</div>}
+              {history.length === 0 && <div className="text-center p-8 text-[#667069] text-xs font-bold uppercase tracking-widest">No history recorded yet.</div>}
             </div>
           </div>
         </div>
@@ -558,7 +558,7 @@ export default function BulkImageEnhancer() {
               {!images.length ? (
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-black/10 hover:border-primary/50 text-[#8B958F] hover:text-primary rounded-3xl flex flex-col items-center justify-center p-16 cursor-pointer transition-all bg-[#F6F8F7] min-h-[400px] shadow-sm shadow-black/[0.02]"
+                  className="border-2 border-dashed border-black/10 hover:border-primary/50 text-[#667069] hover:text-primary rounded-3xl flex flex-col items-center justify-center p-16 cursor-pointer transition-all bg-[#F6F8F7] min-h-[400px] shadow-sm shadow-black/[0.02]"
                 >
                   <input
                     type="file"
@@ -572,7 +572,7 @@ export default function BulkImageEnhancer() {
                     <Upload className="w-10 h-10 text-primary" />
                   </div>
                   <span className="font-black text-xl uppercase tracking-widest mb-2 text-ink">Upload Assets</span>
-                  <span className="text-xs font-semibold opacity-70 tracking-wider">Drag & Drop Batch High-Res Images</span>
+                  <span className="text-xs font-semibold text-[#55605B] tracking-wider">Drag & Drop Batch High-Res Images</span>
                   <div className="mt-6 px-3 py-1.5 bg-mint text-primary rounded-lg text-[10px] font-bold uppercase tracking-widest border border-primary/20 flex items-center gap-1.5"><ShieldCheck className="w-3.5 h-3.5" /> 100% Secure Local Processing</div>
                 </div>
               ) : (
@@ -642,7 +642,7 @@ export default function BulkImageEnhancer() {
                    })()}
 
                    <div className="px-5 pb-2">
-                      <p className="text-[10px] text-[#8B958F] uppercase tracking-widest font-bold">Batch Filmstrip</p>
+                      <p className="text-[10px] text-[#667069] uppercase tracking-widest font-bold">Batch Filmstrip</p>
                    </div>
 
                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 max-h-[400px] overflow-y-auto px-4 pb-4 custom-scrollbar">
@@ -771,7 +771,7 @@ export default function BulkImageEnhancer() {
                       <History className="w-3 h-3"/> Log
                     </button>
                     <div className="w-px h-3 bg-black/10 mx-1"></div>
-                    <button onClick={() => { resetFilters(); commitHistory('Reset All Configurations', { brightness:100, contrast:100, saturation:100, grayscale:0, blur:0, sepia:0, hueRotate:0, watermarkText:'' }); }} className="text-[9px] text-[#8B958F] hover:text-ink uppercase font-black tracking-widest underline decoration-black/10 underline-offset-4 transition-colors">Reset</button>
+                    <button onClick={() => { resetFilters(); commitHistory('Reset All Configurations', { brightness:100, contrast:100, saturation:100, grayscale:0, blur:0, sepia:0, hueRotate:0, watermarkText:'' }); }} className="text-[9px] text-[#667069] hover:text-ink uppercase font-black tracking-widest underline decoration-black/10 underline-offset-4 transition-colors">Reset</button>
                   </div>
                 </div>
 
@@ -812,38 +812,38 @@ export default function BulkImageEnhancer() {
                     <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between">
                       <span>Exposure Base</span> <span className="text-primary font-mono">{brightness}%</span>
                     </label>
-                    <input type="range" min="0" max="200" value={brightness} onChange={(e) => { setBrightness(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Exposure set to ${brightness}%`, { brightness })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
+                    <input type="range" aria-label="Exposure" min="0" max="200" value={brightness} onChange={(e) => { setBrightness(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Exposure set to ${brightness}%`, { brightness })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
                   </div>
 
                   <div className="space-y-3">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between">
                       <span>Contrast Index</span> <span className="text-primary font-mono">{contrast}%</span>
                     </label>
-                    <input type="range" min="0" max="200" value={contrast} onChange={(e) => { setContrast(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Contrast set to ${contrast}%`, { contrast })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
+                    <input type="range" aria-label="Contrast" min="0" max="200" value={contrast} onChange={(e) => { setContrast(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Contrast set to ${contrast}%`, { contrast })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
                   </div>
 
                   <div className="space-y-3">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between">
                       <span>Color Peak (Sat)</span> <span className="text-primary font-mono">{saturation}%</span>
                     </label>
-                    <input type="range" min="0" max="200" value={saturation} onChange={(e) => { setSaturation(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Saturation set to ${saturation}%`, { saturation })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
+                    <input type="range" aria-label="Saturation" min="0" max="200" value={saturation} onChange={(e) => { setSaturation(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Saturation set to ${saturation}%`, { saturation })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
                   </div>
 
                   <div className="space-y-3">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between">
                       <span>Skin Softener (Blur)</span> <span className="text-primary font-mono">{blur}px</span>
                     </label>
-                    <input type="range" min="0" max="20" step="0.1" value={blur} onChange={(e) => { setBlur(parseFloat(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Blur set to ${blur}px`, { blur })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
+                    <input type="range" aria-label="Blur" min="0" max="20" step="0.1" value={blur} onChange={(e) => { setBlur(parseFloat(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Blur set to ${blur}px`, { blur })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                      <div className="space-y-3">
-                       <label className="text-[9px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between"><span>Grayscale</span><span className="text-[#8B958F]">{grayscale}</span></label>
-                       <input type="range" min="0" max="100" value={grayscale} onChange={(e) => { setGrayscale(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Grayscale set to ${grayscale}%`, { grayscale })} className="w-full accent-[#8B958F] h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
+                       <label className="text-[9px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between"><span>Grayscale</span><span className="text-[#667069]">{grayscale}</span></label>
+                       <input type="range" aria-label="Grayscale" min="0" max="100" value={grayscale} onChange={(e) => { setGrayscale(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Grayscale set to ${grayscale}%`, { grayscale })} className="w-full accent-[#667069] h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
                      </div>
                      <div className="space-y-3">
-                       <label className="text-[9px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between"><span>Sepia</span><span className="text-[#8B958F]">{sepia}</span></label>
-                       <input type="range" min="0" max="100" value={sepia} onChange={(e) => { setSepia(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Sepia set to ${sepia}%`, { sepia })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
+                       <label className="text-[9px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between"><span>Sepia</span><span className="text-[#667069]">{sepia}</span></label>
+                       <input type="range" aria-label="Sepia" min="0" max="100" value={sepia} onChange={(e) => { setSepia(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory(`Sepia set to ${sepia}%`, { sepia })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
                      </div>
                   </div>
 
@@ -856,6 +856,7 @@ export default function BulkImageEnhancer() {
 
                     <input
                       type="text"
+                      aria-label="Watermark text"
                       placeholder="Add branding overlay text..."
                       value={watermarkText}
                       onChange={(e) => { setWatermarkText(e.target.value); setProcessed([]); }}
@@ -863,7 +864,7 @@ export default function BulkImageEnhancer() {
                       onBlur={() => watermarkText && commitHistory(`Updated Watermark Text`, { watermarkText })}
                     />
 
-                    <p className="text-[9px] text-amber-600 font-bold uppercase tracking-widest leading-relaxed">
+                    <p className="text-[9px] text-amber-700 font-bold uppercase tracking-widest leading-relaxed">
                       * Watermarks are hidden from live preview. They will be applied directly to your full-res files when you click "Execute Batch Render".
                     </p>
 
@@ -907,15 +908,15 @@ export default function BulkImageEnhancer() {
                         <div className="flex gap-4 items-center">
                            <div className="w-10 space-y-2">
                              <label className="text-[9px] font-bold uppercase tracking-widest text-[#55605B] block">Tint</label>
-                             <input type="color" value={watermarkColor} onChange={(e) => { setWatermarkColor(e.target.value); setProcessed([]); }} onBlur={() => commitHistory('Changed Watermark Tint', { watermarkColor })} className="w-full h-5 rounded border-none appearance-none bg-transparent cursor-pointer" />
+                             <input type="color" aria-label="Watermark colour" value={watermarkColor} onChange={(e) => { setWatermarkColor(e.target.value); setProcessed([]); }} onBlur={() => commitHistory('Changed Watermark Tint', { watermarkColor })} className="w-full h-5 rounded border-none appearance-none bg-transparent cursor-pointer" />
                            </div>
                            <div className="flex-1 space-y-2">
                              <label className="text-[9px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between"><span>Size</span> <span className="text-primary">{watermarkSize}%</span></label>
-                             <input type="range" min="10" max="100" value={watermarkSize} onChange={(e) => { setWatermarkSize(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory('Scaled Watermark', { watermarkSize })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
+                             <input type="range" aria-label="Watermark size" min="10" max="100" value={watermarkSize} onChange={(e) => { setWatermarkSize(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory('Scaled Watermark', { watermarkSize })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
                            </div>
                            <div className="flex-1 space-y-2">
                              <label className="text-[9px] font-bold uppercase tracking-widest text-[#55605B] flex justify-between"><span>Alpha</span> <span className="text-primary">{watermarkOpacity}%</span></label>
-                             <input type="range" min="10" max="100" value={watermarkOpacity} onChange={(e) => { setWatermarkOpacity(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory('Adjusted Watermark Alpha', { watermarkOpacity })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
+                             <input type="range" aria-label="Watermark opacity" min="10" max="100" value={watermarkOpacity} onChange={(e) => { setWatermarkOpacity(parseInt(e.target.value)); setProcessed([]); }} onPointerUp={() => commitHistory('Adjusted Watermark Alpha', { watermarkOpacity })} className="w-full accent-primary h-1 bg-black/10 rounded-lg appearance-none cursor-pointer" />
                            </div>
                         </div>
                       </div>
@@ -926,6 +927,7 @@ export default function BulkImageEnhancer() {
                   <div className="pt-2">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B] mb-2 block">Export Container Format</label>
                     <select
+                      aria-label="Export container format"
                       value={outputFormat}
                       onChange={(e) => { setOutputFormat(e.target.value as any); setProcessed([]); }}
                       className="w-full bg-white border border-black/10 rounded-xl p-3 text-xs font-bold uppercase tracking-widest focus:border-primary focus:outline-none cursor-pointer text-[#55605B]"

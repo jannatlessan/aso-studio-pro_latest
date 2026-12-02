@@ -88,15 +88,15 @@ export default function AgeCalculator() {
            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
               <div className="bg-[#F6F8F7] p-8 rounded-2xl border border-black/10 hover:border-primary/50 transition-colors">
                 <div className="text-5xl md:text-6xl font-black text-primary mb-3">{age.years}</div>
-                <div className="text-[#8B958F] uppercase tracking-widest text-sm font-bold">Years</div>
+                <div className="text-[#667069] uppercase tracking-widest text-sm font-bold">Years</div>
               </div>
               <div className="bg-[#F6F8F7] p-8 rounded-2xl border border-black/10 hover:border-primary/50 transition-colors">
                 <div className="text-5xl md:text-6xl font-black text-primary mb-3">{age.months}</div>
-                <div className="text-[#8B958F] uppercase tracking-widest text-sm font-bold">Months</div>
+                <div className="text-[#667069] uppercase tracking-widest text-sm font-bold">Months</div>
               </div>
               <div className="bg-[#F6F8F7] p-8 rounded-2xl border border-black/10 hover:border-primary/50 transition-colors">
                 <div className="text-5xl md:text-6xl font-black text-primary mb-3">{age.days}</div>
-                <div className="text-[#8B958F] uppercase tracking-widest text-sm font-bold">Days</div>
+                <div className="text-[#667069] uppercase tracking-widest text-sm font-bold">Days</div>
               </div>
            </div>
         </div>

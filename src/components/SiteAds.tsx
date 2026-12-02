@@ -30,6 +30,32 @@ const AD_FREE_PATHS = ['/', '/about', '/contact'];
 // "RykHubApp" to its user agent; every Android WebView also carries "; wv)" (covers old app builds).
 const IN_APP_WEBVIEW = typeof navigator !== 'undefined' && /RykHubApp|; wv\)/.test(navigator.userAgent);
 
+// Ads wake up on the first real user interaction (not at load): no third-party requests, cookies or
+// ad-network scripts compete with the page while it loads. Slots take no space until an ad renders,
+// so nothing shifts. Real visitors interact within seconds; nothing is hidden from crawlers.
+let adsActive = false;
+const adListeners = new Set<() => void>();
+const AD_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
+function wakeAds() {
+  if (adsActive) return;
+  adsActive = true;
+  AD_EVENTS.forEach((e) => window.removeEventListener(e, wakeAds, true));
+  adListeners.forEach((f) => f());
+}
+if (typeof window !== 'undefined') {
+  AD_EVENTS.forEach((e) => window.addEventListener(e, wakeAds, { capture: true, passive: true }));
+}
+function useAdsActive() {
+  const [on, setOn] = useState(adsActive);
+  useEffect(() => {
+    if (adsActive) { setOn(true); return; }
+    const f = () => setOn(true);
+    adListeners.add(f);
+    return () => { adListeners.delete(f); };
+  }, []);
+  return on;
+}
+
 function useIsHome() {
   const { pathname } = useLocation();
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
@@ -61,6 +87,7 @@ function AdSlot({
   onReady?: () => void;
 }) {
   const id = useId();
+  const active = useAdsActive();
   const [ready, setReady] = useState(false);
   const [nativeH, setNativeH] = useState(0);
   const b = size ? BANNER_KEYS[size] : null;
@@ -84,7 +111,7 @@ function AdSlot({
     <div style={{ maxWidth: '100%', width: native ? '100%' : undefined }} className={ready ? 'flex flex-col items-center m-2' : ''}>
       {ready && label && <span className="mb-1 text-[10px] uppercase tracking-widest text-black/35">Advertisement</span>}
       <div style={{ position: 'relative', height: ready ? 'auto' : 0, maxWidth: '100%', width: native ? '100%' : undefined }}>
-        <iframe
+        {active && <iframe
           title={`Advertisement ${size ?? 'native'}`}
           src={src}
           width={native ? '100%' : b!.w}
@@ -97,7 +124,7 @@ function AdSlot({
             maxWidth: '100%',
             ...(ready ? {} : { position: 'absolute', left: 0, top: 0, opacity: 0, pointerEvents: 'none' }),
           }}
-        />
+        />}
       </div>
     </div>
   );
@@ -147,6 +174,7 @@ export default function SiteAds({ children }: { children: ReactNode }) {
   const wide = useMinWidth(1700);
   const [anchorClosed, setAnchorClosed] = useState(false);
   const [anchorReady, setAnchorReady] = useState(false);
+  const active = useAdsActive();
 
   useEffect(() => {
     if (isHome) {
@@ -155,8 +183,8 @@ export default function SiteAds({ children }: { children: ReactNode }) {
       if (adScriptsInjected) window.location.reload();
       return;
     }
-    injectPageScripts();
-  }, [isHome]);
+    if (active) injectPageScripts();
+  }, [isHome, active]);
 
   if (isHome) return <>{children}</>;
 

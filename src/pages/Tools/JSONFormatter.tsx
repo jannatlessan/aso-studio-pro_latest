@@ -157,7 +157,7 @@ export default function JSONFormatter() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <button onClick={handleBackClick} className="flex items-center gap-3 group text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
             <ChevronLeft className="w-5 h-5" />
-            <span className="font-bold tracking-wider text-sm uppercase hidden sm:inline">{isToolUsed ? 'JSON Formatter' : 'Back to Tools'}</span>
+            <span className="font-bold tracking-wider text-sm uppercase sr-only sm:not-sr-only">{isToolUsed ? 'JSON Formatter' : 'Back to Tools'}</span>
           </button>
           <div className="flex items-center gap-2 text-primary">
             <FileJson className="w-5 h-5" />
@@ -173,7 +173,7 @@ export default function JSONFormatter() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
              <div className="space-y-1">
                 <h1 className="text-2xl font-black tracking-tight text-ink">Format & Validate JSON</h1>
-                <p className="text-[#8B958F] text-xs">Beautify compact objects and validate array structures.</p>
+                <p className="text-[#667069] text-xs">Beautify compact objects and validate array structures.</p>
              </div>
              <div className="flex items-center gap-2 bg-[#F6F8F7] p-1 rounded-lg border border-black/10">
                 <button
@@ -195,7 +195,7 @@ export default function JSONFormatter() {
             {/* Input Panel */}
             <div className="glass-panel flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm shadow-black/[0.02]">
               <div className="border-b border-black/10 p-3 flex justify-between items-center bg-[#F6F8F7]">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#8B958F]">Input</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-[#667069]">Input</span>
                 <div className="flex gap-2">
                    <input
                      type="file"
@@ -207,7 +207,7 @@ export default function JSONFormatter() {
                    <button onClick={() => fileInputRef.current?.click()} className="px-2 py-1 bg-black/[0.03] hover:bg-mint text-[#55605B] hover:text-primary border border-black/10 hover:border-primary/30 rounded flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider transition-all" title="Upload File">
                      <Upload className="w-3.5 h-3.5" /> Upload JSON
                    </button>
-                   <button onClick={clearAll} className="p-1.5 hover:bg-black/[0.04] text-[#8B958F] hover:text-red-600 rounded transition-colors" title="Clear">
+                   <button onClick={clearAll} className="p-1.5 hover:bg-black/[0.04] text-[#667069] hover:text-red-600 rounded transition-colors" title="Clear">
                      <Trash2 className="w-4 h-4" />
                    </button>
                 </div>
@@ -239,7 +239,7 @@ export default function JSONFormatter() {
             <div className="glass-panel flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm shadow-black/[0.02] relative">
               <div className="border-b border-black/10 p-3 flex justify-between items-center bg-[#F6F8F7]">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#8B958F]">Output</span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#667069]">Output</span>
                   {isPreview && <span className="px-2 py-0.5 bg-yellow-50 text-yellow-700 text-[9px] font-bold rounded uppercase tracking-wider border border-yellow-200">Preview Only (Large File)</span>}
                 </div>
                 <div className="flex gap-2">
@@ -269,7 +269,7 @@ export default function JSONFormatter() {
                   <span className="text-primary font-bold uppercase tracking-widest text-sm animate-pulse">Processing Large File...</span>
                   {progress !== null ? (
                     <div className="w-full max-w-sm mt-2">
-                       <div className="flex justify-between text-xs font-bold text-[#8B958F] mb-1">
+                       <div className="flex justify-between text-xs font-bold text-[#667069] mb-1">
                           <span>Parsing & Structuring</span>
                           <span>{Math.round(progress * 100)}%</span>
                        </div>
@@ -278,7 +278,7 @@ export default function JSONFormatter() {
                        </div>
                     </div>
                   ) : (
-                    <span className="text-[#8B958F] text-xs">Parsing and formatting in background</span>
+                    <span className="text-[#667069] text-xs">Parsing and formatting in background</span>
                   )}
                 </div>
               ) : error ? (
@@ -288,7 +288,7 @@ export default function JSONFormatter() {
                   <span className="text-red-600/80 text-xs max-w-md">{error}</span>
                 </div>
               ) : (
-                <pre className="flex-grow w-full bg-transparent overflow-auto p-4 font-mono text-[13px] leading-[1.6] text-primary/90 custom-scrollbar m-0">
+                <pre className="flex-grow w-full bg-transparent overflow-auto p-4 font-mono text-[13px] leading-[1.6] text-primary custom-scrollbar m-0">
                   <code>{output ? (isPreview ? output + '\n\n... [Preview truncated. Download to view full file.]' : output) : 'Awaiting input format...'}</code>
                 </pre>
               )}

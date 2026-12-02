@@ -11,7 +11,6 @@ import {
   Check
 } from 'lucide-react';
 import { useToolNavigation } from '../../hooks/useToolNavigation';
-import { PDFDocument } from 'pdf-lib';
 import Footer from '../../components/Footer';
 import SEO from '../../components/SEO';
 import RelatedTools from '../../components/RelatedTools';
@@ -70,6 +69,7 @@ export default function PDFMerger() {
     setMergedUrl(null);
 
     try {
+      const { PDFDocument } = await import('pdf-lib');
       const mergedPdf = await PDFDocument.create();
 
       for (const fileObj of files) {
@@ -110,7 +110,7 @@ export default function PDFMerger() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <button onClick={handleBackClick} className="flex items-center gap-3 group text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
             <ChevronLeft className="w-5 h-5" />
-            <span className="font-bold tracking-wider text-sm uppercase hidden sm:inline">{isToolUsed ? 'PDF Merger' : 'Back to Tools'}</span>
+            <span className="font-bold tracking-wider text-sm uppercase sr-only sm:not-sr-only">{isToolUsed ? 'PDF Merger' : 'Back to Tools'}</span>
           </button>
           <div className="flex items-center gap-2 text-primary">
             <FileBox className="w-5 h-5" />
@@ -130,7 +130,7 @@ export default function PDFMerger() {
 
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-black/10 hover:border-primary/50 text-[#8B958F] hover:text-primary rounded-xl flex flex-col items-center justify-center p-8 sm:p-12 cursor-pointer transition-all bg-[#F6F8F7]"
+              className="border-2 border-dashed border-black/10 hover:border-primary/50 text-[#667069] hover:text-primary rounded-xl flex flex-col items-center justify-center p-8 sm:p-12 cursor-pointer transition-all bg-[#F6F8F7]"
             >
               <input 
                 type="file" 
@@ -142,7 +142,7 @@ export default function PDFMerger() {
               />
               <Upload className="w-10 h-10 mb-3 opacity-50" />
               <span className="font-bold text-sm uppercase tracking-wider">Add PDF Files</span>
-              <span className="text-xs opacity-50 mt-1">Select multiple PDF documents</span>
+              <span className="text-xs mt-1">Select multiple PDF documents</span>
             </div>
 
             {files.length > 0 && (
@@ -156,15 +156,15 @@ export default function PDFMerger() {
                   {files.map((f, index) => (
                     <div key={f.id} className="flex items-center justify-between p-3 bg-[#F6F8F7] border border-black/[0.06] rounded-lg hover:border-black/10 group transition-all">
                       <div className="flex items-center gap-3 truncate">
-                        <span className="text-xs font-black text-[#8B958F] w-4">{index + 1}.</span>
+                        <span className="text-xs font-black text-[#667069] w-4">{index + 1}.</span>
                         <span className="text-sm truncate text-ink">{f.name}</span>
-                        <span className="text-[10px] uppercase bg-black/[0.04] px-2 py-0.5 rounded text-[#8B958F] border border-black/10">
+                        <span className="text-[10px] uppercase bg-black/[0.04] px-2 py-0.5 rounded text-[#667069] border border-black/10">
                           {(f.size / 1024 / 1024).toFixed(2)} MB
                         </span>
                       </div>
                       <button
                         onClick={() => removeFile(f.id)}
-                        className="text-[#8B958F] hover:text-red-500 p-1 rounded transition-colors"
+                        className="text-[#667069] hover:text-red-500 p-1 rounded transition-colors"
                         title="Remove track"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -174,7 +174,7 @@ export default function PDFMerger() {
                 </div>
 
                 <div className="pt-4 flex justify-between items-center">
-                  <span className="text-xs text-[#8B958F]">Output: Single Merged PDF</span>
+                  <span className="text-xs text-[#667069]">Output: Single Merged PDF</span>
                   <button
                     onClick={mergePDFs}
                     disabled={isProcessing || files.length < 2}

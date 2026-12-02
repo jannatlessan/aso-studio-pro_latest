@@ -177,7 +177,7 @@ let blob: Blob;
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <button onClick={handleBackClick} className="flex items-center gap-3 group text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
             <ChevronLeft className="w-5 h-5" />
-            <span className="font-bold tracking-wider text-sm uppercase hidden sm:inline">{isToolUsed ? 'Audio Merger' : 'Back to Tools'}</span>
+            <span className="font-bold tracking-wider text-sm uppercase sr-only sm:not-sr-only">{isToolUsed ? 'Audio Merger' : 'Back to Tools'}</span>
           </button>
           <div className="flex items-center gap-2 text-primary">
             <Music className="w-5 h-5" />
@@ -197,7 +197,7 @@ let blob: Blob;
 
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-black/15 hover:border-primary/50 text-[#8B958F] hover:text-primary rounded-xl flex flex-col items-center justify-center p-8 sm:p-12 cursor-pointer transition-all bg-[#F6F8F7]"
+              className="border-2 border-dashed border-black/15 hover:border-primary/50 text-[#667069] hover:text-primary rounded-xl flex flex-col items-center justify-center p-8 sm:p-12 cursor-pointer transition-all bg-[#F6F8F7]"
             >
               <input
                 type="file"
@@ -223,15 +223,15 @@ let blob: Blob;
                   {files.map((f, index) => (
                     <div key={f.id} className="flex items-center justify-between p-3 bg-[#F6F8F7] border border-black/[0.06] rounded-lg hover:border-black/10 group transition-all">
                       <div className="flex items-center gap-3 truncate">
-                        <span className="text-xs font-black text-[#8B958F] w-4">{index + 1}.</span>
+                        <span className="text-xs font-black text-[#667069] w-4">{index + 1}.</span>
                         <span className="text-sm truncate text-ink">{f.name}</span>
-                        <span className="text-[10px] uppercase bg-white px-2 py-0.5 rounded text-[#8B958F] border border-black/[0.06]">
+                        <span className="text-[10px] uppercase bg-white px-2 py-0.5 rounded text-[#667069] border border-black/[0.06]">
                           {(f.file.size / 1024 / 1024).toFixed(2)} MB
                         </span>
                       </div>
                       <button
                         onClick={() => removeFile(f.id)}
-                        className="text-[#8B958F] hover:text-red-500 p-1 rounded transition-colors"
+                        className="text-[#667069] hover:text-red-500 p-1 rounded transition-colors"
                         title="Remove track"
                       >
                         <Trash2 className="w-4 h-4" />

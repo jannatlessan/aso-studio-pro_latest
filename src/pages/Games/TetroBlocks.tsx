@@ -747,7 +747,7 @@ export default function TetroBlocks() {
 function Panel({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="p-2.5 rounded-xl border border-black/10 bg-[#F6F8F7]">
-      <div className="text-[10px] font-bold uppercase tracking-wider text-[#8B958F] mb-1.5">{label}</div>
+      <div className="text-[10px] font-bold uppercase tracking-wider text-[#667069] mb-1.5">{label}</div>
       {children}
     </div>
   );

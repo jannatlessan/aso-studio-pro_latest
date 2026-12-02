@@ -44,7 +44,7 @@ export function ModeSwitch({
           </>
         )}
       </div>
-      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8B958F]">
+      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#667069]">
         {mode === 'daily' ? 'Same for everyone today' : tier}
       </span>
     </div>

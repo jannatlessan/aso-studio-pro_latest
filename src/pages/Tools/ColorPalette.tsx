@@ -42,8 +42,7 @@ export default function ColorPalette() {
     <div className="min-h-screen bg-white text-ink p-5 sm:p-8 md:p-12 selection:bg-primary/20 transform-gpu">
       <SEO title="Color Palette | ShaadDev Studio" description="Beautiful color scheme generator." url="https://shaaddev.studio/tools/color-palette" keywords="color palette generator, random hex codes, ui themes" />
 
-<div className="max-w-6xl mx-auto space-y-8">
-        <button onClick={handleBackClick} className="mt-8 inline-flex items-center gap-2 text-sm text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
+<main className="max-w-6xl mx-auto space-y-8">        <button onClick={handleBackClick} className="mt-8 inline-flex items-center gap-2 text-sm text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
           <ArrowLeft className="w-4 h-4" /> {isToolUsed ? 'Color Palette' : 'Back to Tools'}
         </button>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-8">
@@ -65,7 +64,7 @@ export default function ColorPalette() {
              </div>
            ))}
         </div>
-        <p className="text-center text-[#8B958F] text-sm mt-6">Click on any color block to copy its HEX code instantly.</p>
+        <p className="text-center text-[#667069] text-sm mt-6">Click on any color block to copy its HEX code instantly.</p>
 
       <div className="mt-24">
 
@@ -110,7 +109,7 @@ export default function ColorPalette() {
             <RelatedTools currentPath="/tools/color-palette" />
           </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

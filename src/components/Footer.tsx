@@ -45,7 +45,7 @@ export default function Footer() {
   return (
     <>
     <AdsBeforeFooter />
-    <footer className="relative z-10 bg-dark-gradient text-white pt-16 pb-8 px-6">
+    <footer className="dark-ground relative z-10 bg-dark-gradient text-white pt-16 pb-8 px-6">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
           <div className="space-y-4 lg:col-span-1">
@@ -71,7 +71,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-white/40">Quick Links</h3>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white/60">Quick Links</h3>
             <div className="flex flex-col gap-3">
               {quickLinks.map((link) => (
                 <Link key={link.name} to={link.path} className="text-sm text-white/65 hover:text-primary transition-colors w-fit">
@@ -82,7 +82,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-white/40">Popular Tools</h3>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white/60">Popular Tools</h3>
             <div className="flex flex-col gap-3">
               {popularTools.map((link) => (
                 <Link key={link.name} to={link.path} className="text-sm text-white/65 hover:text-primary transition-colors w-fit">
@@ -93,7 +93,7 @@ export default function Footer() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-white/40">Talk to Us</h3>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-white/60">Talk to Us</h3>
             <div className="flex flex-col gap-3">
               <a href="mailto:rizwanrasheed046@gmail.com" className="flex items-center gap-2 text-sm text-white/65 hover:text-primary transition-colors w-fit">
                 <Mail className="w-3.5 h-3.5 text-primary shrink-0" /> rizwanrasheed046@gmail.com
@@ -111,11 +111,11 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/10 gap-4">
-          <div className="text-xs text-white/40 text-center md:text-left">
+          <div className="text-xs text-white/60 text-center md:text-left">
             © 2026 ShaadDev Studio. Built with care.
           </div>
 
-          <div className="flex items-center gap-6 text-xs text-white/40">
+          <div className="flex items-center gap-6 text-xs text-white/60">
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-primary" />
               <span>Secure by design</span>

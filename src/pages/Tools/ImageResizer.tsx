@@ -241,7 +241,7 @@ export default function ImageResizer() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <button onClick={handleBackClick} className="flex items-center gap-3 group text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
             <ChevronLeft className="w-5 h-5" />
-            <span className="font-bold tracking-wider text-sm uppercase hidden sm:inline">{isToolUsed ? 'Image Resizer' : 'Back to Tools'}</span>
+            <span className="font-bold tracking-wider text-sm uppercase sr-only sm:not-sr-only">{isToolUsed ? 'Image Resizer' : 'Back to Tools'}</span>
           </button>
           <div className="flex items-center gap-2 text-primary">
             <Maximize className="w-5 h-5" />
@@ -266,7 +266,7 @@ export default function ImageResizer() {
               {!images.length ? (
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-black/15 hover:border-primary/50 text-[#8B958F] hover:text-primary rounded-2xl flex flex-col items-center justify-center p-16 cursor-pointer transition-all bg-[#F6F8F7] min-h-[400px]"
+                  className="border-2 border-dashed border-black/15 hover:border-primary/50 text-[#667069] hover:text-primary rounded-2xl flex flex-col items-center justify-center p-16 cursor-pointer transition-all bg-[#F6F8F7] min-h-[400px]"
                 >
                   <input
                     type="file"
@@ -278,7 +278,7 @@ export default function ImageResizer() {
                   />
                   <Upload className="w-12 h-12 mb-4 opacity-50" />
                   <span className="font-bold text-lg uppercase tracking-wider">Add Single or Bulk Images</span>
-                  <span className="text-xs opacity-70 mt-2">Supports multiple JPG, PNG, WEBP files</span>
+                  <span className="text-xs mt-2">Supports multiple JPG, PNG, WEBP files</span>
                 </div>
               ) : (
                 <div className="p-4 rounded-2xl border border-black/10 bg-white shadow-lg shadow-black/5 space-y-4">
@@ -330,7 +330,7 @@ export default function ImageResizer() {
                              {proc ? (
                                <p className="text-[10px] text-primary font-bold">{proc.width}x{proc.height} • {formatBytes(proc.size)}</p>
                              ) : (
-                               <p className="text-[10px] text-[#8B958F]">{img.width}x{img.height} • {formatBytes(img.file.size)}</p>
+                               <p className="text-[10px] text-[#667069]">{img.width}x{img.height} • {formatBytes(img.file.size)}</p>
                              )}
                            </div>
                            {proc && (
@@ -399,7 +399,7 @@ export default function ImageResizer() {
                          <span>Scale Percentage</span>
                          <span className="text-primary">{percentage}%</span>
                        </label>
-                       <input
+                       <input aria-label="Scale percentage"
                          type="range" min="10" max="200" step="10"
                          value={percentage}
                          onChange={(e) => setPercentage(parseInt(e.target.value))}
@@ -411,7 +411,7 @@ export default function ImageResizer() {
                   {resizeBy === 'width' && (
                      <div>
                        <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B] block mb-2">Target Width (px) - Auto Height</label>
-                       <input
+                       <input aria-label="Target Width (px) - Auto Height"
                          type="number" value={targetWidth} onChange={(e) => setTargetWidth(parseInt(e.target.value) || 1)}
                          className="w-full bg-white border border-black/10 rounded-lg p-2.5 text-sm text-ink focus:border-primary focus:outline-none"
                        />
@@ -421,7 +421,7 @@ export default function ImageResizer() {
                   {resizeBy === 'height' && (
                      <div>
                        <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B] block mb-2">Target Height (px) - Auto Width</label>
-                       <input
+                       <input aria-label="Target Height (px) - Auto Width"
                          type="number" value={targetHeight} onChange={(e) => setTargetHeight(parseInt(e.target.value) || 1)}
                          className="w-full bg-white border border-black/10 rounded-lg p-2.5 text-sm text-ink focus:border-primary focus:outline-none"
                        />
@@ -431,15 +431,15 @@ export default function ImageResizer() {
                   {resizeBy === 'exact' && (
                      <div className="flex gap-3">
                        <div className="w-1/2">
-                         <label className="text-[9px] text-[#8B958F] uppercase block mb-1">Width (px)</label>
-                         <input
+                         <label className="text-[9px] text-[#667069] uppercase block mb-1">Width (px)</label>
+                         <input aria-label="Width (px)"
                            type="number" value={targetWidth} onChange={(e) => setTargetWidth(parseInt(e.target.value) || 1)}
                            className="w-full bg-white border border-black/10 rounded-lg p-2.5 text-sm text-ink focus:border-primary focus:outline-none"
                          />
                        </div>
                        <div className="w-1/2">
-                         <label className="text-[9px] text-[#8B958F] uppercase block mb-1">Height (px)</label>
-                         <input
+                         <label className="text-[9px] text-[#667069] uppercase block mb-1">Height (px)</label>
+                         <input aria-label="Height (px)"
                            type="number" value={targetHeight} onChange={(e) => setTargetHeight(parseInt(e.target.value) || 1)}
                            className="w-full bg-white border border-black/10 rounded-lg p-2.5 text-sm text-ink focus:border-primary focus:outline-none"
                          />
@@ -449,7 +449,7 @@ export default function ImageResizer() {
 
                   <div className="pt-4 border-t border-black/10">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B] block mb-2">Output Format</label>
-                    <select
+                    <select aria-label="Output Format"
                       value={format}
                       onChange={(e) => setFormat(e.target.value as any)}
                       className="w-full bg-white border border-black/10 rounded-lg p-2.5 text-sm text-ink focus:border-primary focus:outline-none cursor-pointer"
@@ -467,7 +467,7 @@ export default function ImageResizer() {
                         <label className="text-[10px] font-bold uppercase tracking-widest text-[#55605B]">Quality Settings</label>
                         <span className="text-[10px] text-primary">{Math.round(quality * 100)}%</span>
                       </div>
-                      <input
+                      <input aria-label="Quality Settings"
                         type="range" min="0.1" max="1" step="0.1"
                         value={quality}
                         onChange={(e) => setQuality(parseFloat(e.target.value))}

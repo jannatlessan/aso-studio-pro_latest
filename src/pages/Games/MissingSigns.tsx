@@ -147,12 +147,12 @@ function Board({ puzzle, onSolved }: { puzzle: OpsPuzzle; onSolved: (slips: numb
             )}
           </div>
         ))}
-        <span className="font-mono text-3xl sm:text-4xl font-bold text-[#8B958F] px-1">=</span>
+        <span className="font-mono text-3xl sm:text-4xl font-bold text-[#667069] px-1">=</span>
         <span className="font-mono text-3xl sm:text-4xl font-bold tabular-nums text-primary">{puzzle.target}</span>
       </div>
 
       <p className="mt-4 h-5 text-center text-sm font-semibold" aria-live="polite">
-        {msg ? <span className="text-[#B91C1C]">{msg}</span> : <span className="text-[#8B958F]">Tap a circle to cycle its sign. × and ÷ go first.</span>}
+        {msg ? <span className="text-[#B91C1C]">{msg}</span> : <span className="text-[#667069]">Tap a circle to cycle its sign. × and ÷ go first.</span>}
       </p>
 
       <div className="mt-5 flex justify-center gap-2 sm:gap-3">

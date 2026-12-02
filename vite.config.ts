@@ -24,7 +24,7 @@ function crossOriginIsolation(): Plugin {
   };
 }
 
-export default defineConfig(({mode}) => {
+export default defineConfig(({mode, isSsrBuild}) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [react(), tailwindcss(), crossOriginIsolation()],
@@ -42,6 +42,15 @@ export default defineConfig(({mode}) => {
     build: {
       // dist/.vite/manifest.json: lets the prerender scripts modulepreload each route's chunks.
       manifest: true,
+      rollupOptions: isSsrBuild ? undefined : {
+        output: {
+          // lucide-react otherwise becomes one tiny chunk per icon (10+ extra requests per page);
+          // one shared icons chunk removes that request waterfall.
+          manualChunks(id: string) {
+            if (id.includes('node_modules/lucide-react')) return 'icons';
+          },
+        },
+      },
     },
     optimizeDeps: {
       exclude: ['@ffmpeg/ffmpeg', '@ffmpeg/util', '@imgly/background-removal'],

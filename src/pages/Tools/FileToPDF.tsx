@@ -4,7 +4,6 @@ import {
   CheckCircle2, Archive, ShieldCheck, FileText, Image as ImageIcon, Table2, FileType2, AlertCircle,
   Eye, ExternalLink, X
 } from 'lucide-react';
-import JSZip from 'jszip';
 import { useToolNavigation } from '../../hooks/useToolNavigation';
 import { convertToPdf, mergePdfs, detectKind, kindLabel, FileKind, OutputSize } from '../../lib/toPdf';
 import { renderPages, RenderedPdf } from '../../lib/pdfThumbnail';
@@ -210,6 +209,7 @@ export default function FileToPDF() {
     if (!done.length) return;
     setZipping(true);
     try {
+      const { default: JSZip } = await import('jszip');
       const zip = new JSZip();
       const used = new Map<string, number>();
       done.forEach((item) => {
@@ -288,7 +288,7 @@ export default function FileToPDF() {
               <div className="w-14 h-14 mx-auto rounded-2xl bg-mint border border-primary/30 flex items-center justify-center mb-4">
                 <Upload className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="font-bold text-ink">Add files to convert</h3>
+              <h2 className="font-bold text-ink">Add files to convert</h2>
               <p className="text-sm text-[#55605B] mt-1">Images, CSV, Excel, Word (.docx), TXT & more. Drag & drop or click to browse.</p>
             </div>
 
@@ -314,7 +314,7 @@ export default function FileToPDF() {
                           <KindIcon className="w-4 h-4" />
                         </div>
                         <div className="flex-1 min-w-0 space-y-2">
-                          <div className="text-[11px] font-mono text-[#8B958F] truncate">{item.file.name} · {formatBytes(item.size)} · {kindLabel(item.kind)}</div>
+                          <div className="text-[11px] font-mono text-[#667069] truncate">{item.file.name} · {formatBytes(item.size)} · {kindLabel(item.kind)}</div>
                           <div className="flex items-center gap-2">
                             <input
                               type="text"
@@ -324,10 +324,10 @@ export default function FileToPDF() {
                               disabled={unsupported}
                               className="flex-1 min-w-0 bg-[#F6F8F7] border border-black/10 rounded-lg px-3 py-1.5 text-sm text-ink focus:outline-none focus:border-primary disabled:opacity-50"
                             />
-                            <span className="text-xs font-mono text-[#8B958F]">.pdf</span>
+                            <span className="text-xs font-mono text-[#667069]">.pdf</span>
                           </div>
                         </div>
-                        <button onClick={() => removeItem(item.id)} className="p-1.5 rounded-full text-[#8B958F] hover:text-red-600 hover:bg-red-50 transition-colors" aria-label="Remove file">
+                        <button onClick={() => removeItem(item.id)} className="p-1.5 rounded-full text-[#667069] hover:text-red-600 hover:bg-red-50 transition-colors" aria-label="Remove file">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -374,7 +374,7 @@ export default function FileToPDF() {
                     aria-label="Combined PDF name"
                     className="flex-1 min-w-0 bg-white border border-black/10 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-primary"
                   />
-                  <span className="text-xs font-mono text-[#8B958F]">.pdf</span>
+                  <span className="text-xs font-mono text-[#667069]">.pdf</span>
                   <button onClick={() => setPreviewTarget({ key: 'combined', blob: combined.blob, url: combined.url, label: `${combinedName}.pdf` })} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-black/10 bg-white hover:bg-mint text-[#55605B] hover:text-primary font-bold uppercase tracking-wider text-xs transition-colors shrink-0">
                     <Eye className="w-3.5 h-3.5" /> Preview
                   </button>
@@ -393,15 +393,15 @@ export default function FileToPDF() {
                     <a href={previewTarget.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#55605B] hover:text-primary transition-colors">
                       <ExternalLink className="w-3 h-3" /> Open
                     </a>
-                    <button onClick={() => setPreviewTarget(null)} className="p-1 rounded-full text-[#8B958F] hover:text-ink hover:bg-black/[0.04] transition-colors" aria-label="Close preview">
+                    <button onClick={() => setPreviewTarget(null)} className="p-1 rounded-full text-[#667069] hover:text-ink hover:bg-black/[0.04] transition-colors" aria-label="Close preview">
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
-                <p className="text-[11px] text-[#8B958F] -mt-1">Scroll to flip through the pages. Tap <span className="font-semibold">Open</span> for the full PDF.</p>
+                <p className="text-[11px] text-[#667069] -mt-1">Scroll to flip through the pages. Tap <span className="font-semibold">Open</span> for the full PDF.</p>
                 <div className="w-full h-[360px] sm:h-[520px] rounded-xl border border-black/10 bg-[#F6F8F7] overflow-auto overscroll-contain">
                   {rendered.key === previewTarget.key && rendered.failed ? (
-                    <div className="h-full flex items-center justify-center text-xs text-[#8B958F] p-4 text-center">Preview unavailable — tap Open to view the PDF.</div>
+                    <div className="h-full flex items-center justify-center text-xs text-[#667069] p-4 text-center">Preview unavailable — tap Open to view the PDF.</div>
                   ) : rendered.key === previewTarget.key && rendered.doc ? (
                     <div className="p-2 space-y-2">
                       {rendered.doc.pages.map((src, p) => (
@@ -411,11 +411,11 @@ export default function FileToPDF() {
                         </div>
                       ))}
                       {rendered.doc.truncated && (
-                        <div className="text-center text-[10px] text-[#8B958F] py-2">First {rendered.doc.pages.length} of {rendered.doc.total} pages shown — tap Open for all.</div>
+                        <div className="text-center text-[10px] text-[#667069] py-2">First {rendered.doc.pages.length} of {rendered.doc.total} pages shown — tap Open for all.</div>
                       )}
                     </div>
                   ) : (
-                    <div className="h-full flex flex-col items-center justify-center gap-2 text-[#8B958F]">
+                    <div className="h-full flex flex-col items-center justify-center gap-2 text-[#667069]">
                       <Loader2 className="w-5 h-5 animate-spin" />
                       <span className="text-[10px]">Rendering pages…</span>
                     </div>
@@ -438,14 +438,14 @@ export default function FileToPDF() {
                 <div className="grid grid-cols-2 gap-2">
                   <button onClick={() => setCombine(false)} className={`p-3 rounded-xl border text-left transition-all ${!combine ? 'bg-mint border-primary text-primary' : 'bg-white border-black/10 text-[#55605B] hover:bg-mint'}`}>
                     <div className="text-[11px] font-black uppercase tracking-widest">Separate</div>
-                    <div className="text-[10px] mt-1 leading-snug opacity-80">One PDF per file.</div>
+                    <div className="text-[10px] mt-1 leading-snug">One PDF per file.</div>
                   </button>
                   <button onClick={() => setCombine(true)} className={`p-3 rounded-xl border text-left transition-all ${combine ? 'bg-mint border-primary text-primary' : 'bg-white border-black/10 text-[#55605B] hover:bg-mint'}`}>
                     <div className="text-[11px] font-black uppercase tracking-widest">Combine</div>
-                    <div className="text-[10px] mt-1 leading-snug opacity-80">Merge all into one PDF.</div>
+                    <div className="text-[10px] mt-1 leading-snug">Merge all into one PDF.</div>
                   </button>
                 </div>
-                {combine && <p className="text-[10px] text-[#8B958F]">Files are merged in the order shown on the left — great for turning many images into a single PDF.</p>}
+                {combine && <p className="text-[10px] text-[#667069]">Files are merged in the order shown on the left — great for turning many images into a single PDF.</p>}
               </div>
 
               <div className="space-y-2">
@@ -457,12 +457,12 @@ export default function FileToPDF() {
                     </button>
                   ))}
                 </div>
-                <p className="text-[10px] text-[#8B958F]">Images are centered and fit to the page; tables use landscape automatically.</p>
+                <p className="text-[10px] text-[#667069]">Images are centered and fit to the page; tables use landscape automatically.</p>
               </div>
 
               {hasExcel && (
                 <label className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F6F8F7] border border-black/[0.06] cursor-pointer">
-                  <span className="text-xs text-[#55605B] leading-snug">Include <strong className="text-ink">all sheets</strong> from spreadsheets<br /><span className="text-[10px] text-[#8B958F]">Off = first sheet only</span></span>
+                  <span className="text-xs text-[#55605B] leading-snug">Include <strong className="text-ink">all sheets</strong> from spreadsheets<br /><span className="text-[10px] text-[#667069]">Off = first sheet only</span></span>
                   <input type="checkbox" checked={allSheets} onChange={(e) => setAllSheets(e.target.checked)} className="w-4 h-4 accent-primary shrink-0" />
                 </label>
               )}
@@ -484,7 +484,7 @@ export default function FileToPDF() {
             <div className="bg-[#F6F8F7] rounded-3xl border border-black/10 p-6 space-y-3">
               <div className="flex items-center gap-2 text-primary">
                 <ShieldCheck className="w-4 h-4" />
-                <h3 className="font-black text-xs uppercase tracking-widest">Supported formats</h3>
+                <h2 className="font-black text-xs uppercase tracking-widest">Supported formats</h2>
               </div>
               <p className="text-sm text-[#55605B] leading-relaxed">
                 <strong className="text-ink">Images</strong> (JPG, PNG, WebP, GIF, BMP), <strong className="text-ink">CSV</strong> &amp; <strong className="text-ink">Excel</strong> (.xlsx, .xls), <strong className="text-ink">Word</strong> (.docx), and <strong className="text-ink">text</strong> (.txt, .md, .json). Every file is processed on your device — nothing is ever uploaded.
@@ -503,7 +503,7 @@ export default function FileToPDF() {
             Whether you need to turn a batch of <strong>JPG or PNG images into a PDF</strong>, convert a <strong>CSV or Excel spreadsheet into a clean printable table</strong>, or export a <strong>Word (.docx) document to PDF</strong>, the workflow is the same: drop the files in, rename each output, and download. Multiple files can be converted at once and bundled into a single ZIP.
           </p>
 
-          <h3 className="text-lg font-semibold text-ink mt-8 mb-4">How to Use</h3>
+          <h2 className="text-lg font-semibold text-ink mt-8 mb-4">How to Use</h2>
           <ol className="list-decimal pl-5 space-y-3">
             <li><strong>Add your files:</strong> Drag and drop images, CSV, Excel, Word, or text files into the upload zone. The tool automatically detects each file's type.</li>
             <li><strong>Pick a page size:</strong> Choose A4 or Letter. Images are centered and fit to the page, and wide tables are laid out in landscape automatically.</li>
@@ -511,7 +511,7 @@ export default function FileToPDF() {
             <li><strong>Convert &amp; download:</strong> Click convert, then download each PDF individually or grab everything at once as a ZIP.</li>
           </ol>
 
-          <h3 className="text-lg font-semibold text-ink mt-8 mb-4">Frequently Asked Questions (FAQ)</h3>
+          <h2 className="text-lg font-semibold text-ink mt-8 mb-4">Frequently Asked Questions (FAQ)</h2>
           <div className="space-y-4">
             <div>
               <strong className="text-ink block">1. Are my files uploaded to a server?</strong>

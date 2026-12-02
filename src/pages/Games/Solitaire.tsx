@@ -253,14 +253,14 @@ export default function Solitaire() {
           <button
             onClick={drawFromStock}
             className="w-[13%] aspect-[2/3] rounded-lg border border-black/10 bg-[#F6F8F7] flex items-center justify-center active:scale-95 transition-transform"
-            aria-label="Deck"
+            aria-label={`Deck, ${game.stock.length} cards left`}
           >
             {game.stock.length ? (
               <span className="w-full h-full rounded-lg bg-primary/90 border-2 border-white/40 flex items-center justify-center text-white text-[10px] font-bold">
                 {game.stock.length}
               </span>
             ) : (
-              <RefreshCw className="w-4 h-4 text-[#8B958F]" />
+              <RefreshCw className="w-4 h-4 text-[#667069]" />
             )}
           </button>
 
@@ -288,7 +288,7 @@ export default function Solitaire() {
               {pile.length ? (
                 <CardFace card={pile[pile.length - 1]} />
               ) : (
-                <span className={`text-lg ${isRed(index) ? 'text-[#D06A6A]' : 'text-[#9AA5A0]'}`}>
+                <span className={`text-lg ${isRed(index) ? 'text-[#B33A3A]' : 'text-[#667069]'}`}>
                   {SUITS[index]}
                 </span>
               )}
@@ -325,6 +325,7 @@ export default function Solitaire() {
                       : 'border-white/40 bg-primary/90'
                   }`}
                   style={{ top: `${cardIndex * 17}px` }}
+                  {...(card.faceUp ? {} : { 'aria-label': 'Face-down card' })}
                 >
                   {card.faceUp && <CardFace card={card} />}
                 </button>

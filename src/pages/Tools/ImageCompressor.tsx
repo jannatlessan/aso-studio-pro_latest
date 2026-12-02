@@ -234,7 +234,7 @@ export default function ImageCompressor() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <button onClick={handleBackClick} className="flex items-center gap-3 group text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
             <ChevronLeft className="w-5 h-5" />
-            <span className="font-bold tracking-wider text-sm uppercase hidden sm:inline">{isToolUsed ? 'Image Compressor' : 'Back to Tools'}</span>
+            <span className="font-bold tracking-wider text-sm uppercase sr-only sm:not-sr-only">{isToolUsed ? 'Image Compressor' : 'Back to Tools'}</span>
           </button>
           <div className="flex items-center gap-2 text-primary">
             <Minimize className="w-5 h-5" />
@@ -259,7 +259,7 @@ export default function ImageCompressor() {
               {!images.length ? (
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-black/15 hover:border-primary/50 text-[#8B958F] hover:text-primary rounded-2xl flex flex-col items-center justify-center p-16 cursor-pointer transition-all bg-[#F6F8F7] min-h-[400px]"
+                  className="border-2 border-dashed border-black/15 hover:border-primary/50 text-[#667069] hover:text-primary rounded-2xl flex flex-col items-center justify-center p-16 cursor-pointer transition-all bg-[#F6F8F7] min-h-[400px]"
                 >
                   <input
                     type="file"
@@ -295,12 +295,12 @@ export default function ImageCompressor() {
                              <img src={img.previewUrl} className="w-12 h-12 object-cover rounded bg-black/5" alt="thumb" />
                              <div className="flex flex-col gap-1 w-[200px] sm:w-[300px]">
                                <span className="text-xs truncate text-ink">{img.file.name}</span>
-                               <span className="text-[10px] text-[#8B958F]">{img.width}x{img.height} • {formatBytes(img.file.size)}</span>
+                               <span className="text-[10px] text-[#667069]">{img.width}x{img.height} • {formatBytes(img.file.size)}</span>
                              </div>
                            </div>
 
                            {!proc ? (
-                             <button onClick={() => removeImage(img.id)} className="text-[#8B958F] hover:text-red-500 p-2 rounded transition-colors hidden sm:block">
+                             <button onClick={() => removeImage(img.id)} className="text-[#667069] hover:text-red-500 p-2 rounded transition-colors hidden sm:block">
                                <Trash2 className="w-4 h-4"/>
                              </button>
                            ) : (
@@ -315,7 +315,7 @@ export default function ImageCompressor() {
                                <a
                                  href={proc.blobUrl}
                                  download={proc.name}
-                                 className="text-[#8B958F] hover:text-primary p-2 flex items-center justify-center rounded transition-colors"
+                                 className="text-[#667069] hover:text-primary p-2 flex items-center justify-center rounded transition-colors"
                                  title="Download Image"
                                >
                                  <Download className="w-4 h-4" />
@@ -377,7 +377,7 @@ export default function ImageCompressor() {
                         </button>
                       ))}
                     </div>
-                    <p className="text-[9px] text-[#8B958F] leading-relaxed mt-1">Note: WEBP provides ~30% better compression than JPEG without noticeable detail loss.</p>
+                    <p className="text-[9px] text-[#667069] leading-relaxed mt-1">Note: WEBP provides ~30% better compression than JPEG without noticeable detail loss.</p>
                   </div>
 
                   <div className="pt-4 border-t border-black/10">
@@ -391,7 +391,7 @@ export default function ImageCompressor() {
                         onChange={(e) => setQuality(1 - parseFloat(e.target.value))}
                         className="w-full accent-primary h-1.5 bg-black/10 rounded-lg appearance-none cursor-pointer"
                       />
-                      <div className="flex justify-between mt-1 text-[9px] text-[#8B958F] uppercase tracking-widest">
+                      <div className="flex justify-between mt-1 text-[9px] text-[#667069] uppercase tracking-widest">
                         <span>Lighter</span>
                         <span>Heavier</span>
                       </div>
@@ -413,7 +413,7 @@ export default function ImageCompressor() {
                           className="w-full bg-white border border-black/10 rounded-lg p-2.5 text-sm text-ink focus:border-primary focus:outline-none"
                         />
                     )}
-                    <p className="text-[9px] text-[#8B958F] leading-relaxed">Clipping image resolution massively drops file size for 4K+ camera photos.</p>
+                    <p className="text-[9px] text-[#667069] leading-relaxed">Clipping image resolution massively drops file size for 4K+ camera photos.</p>
                   </div>
 
                   <button

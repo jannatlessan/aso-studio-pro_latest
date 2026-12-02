@@ -203,7 +203,7 @@ function Board({ puzzle, onSolved }: { puzzle: KingdomsPuzzle; onSolved: (slips:
         })}
       </div>
 
-      <p className="mt-4 text-center text-sm font-semibold text-[#8B958F]" aria-live="polite">
+      <p className="mt-4 text-center text-sm font-semibold text-[#667069]" aria-live="polite">
         {bad.size > 0 ? (
           <span className="text-[#B91C1C]">Two crowns clash: same row, column, kingdom, or touching.</span>
         ) : (

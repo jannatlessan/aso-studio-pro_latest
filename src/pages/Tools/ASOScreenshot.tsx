@@ -930,7 +930,7 @@ export default function App() {
         />
         <div className="max-w-[1600px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <button onClick={handleBackClick} className="p-2 hover:bg-black/[0.04] rounded-full transition-colors group" title={isToolUsed ? "(Click to reset)" : undefined}>
+            <button onClick={handleBackClick} aria-label="Back to Tools" className="p-2 hover:bg-black/[0.04] rounded-full transition-colors group" title={isToolUsed ? "(Click to reset)" : undefined}>
               <ChevronLeft className="w-5 h-5 text-[#55605B] group-hover:text-ink" />
             </button>
             <div
@@ -1058,7 +1058,7 @@ export default function App() {
 
                   {backgroundMode === 'panoramic' && (
                     <div className="space-y-3 pt-2">
-                       <p className="text-[9px] text-[#8B958F] uppercase font-black tracking-tighter italic">Recommended: 3000x2000px+</p>
+                       <p className="text-[9px] text-[#667069] uppercase font-black tracking-tighter italic">Recommended: 3000x2000px+</p>
                        <button
                         onClick={() => {
                           const input = document.createElement('input');
@@ -1139,7 +1139,7 @@ export default function App() {
                       </div>
                     </div>
                     <div className="space-y-2 pt-2 border-t border-black/10">
-                      <label className="text-[9px] font-black text-[#8B958F] uppercase tracking-widest">Google Play Store</label>
+                      <label className="text-[9px] font-black text-[#667069] uppercase tracking-widest">Google Play Store</label>
                       <div className="grid grid-cols-1 gap-2">
                         {ANDROID_SIZES.filter(s => !s.id.includes('custom')).map(size => (
                           <button
@@ -1237,7 +1237,7 @@ export default function App() {
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
                          <label className="control-label uppercase">App Icon</label>
-                         <button onClick={() => setGlobalShowIcon(!globalShowIcon)} className={cn("text-[9px] font-black uppercase tracking-widest", globalShowIcon ? "text-primary" : "text-[#8B958F]")}>
+                         <button onClick={() => setGlobalShowIcon(!globalShowIcon)} className={cn("text-[9px] font-black uppercase tracking-widest", globalShowIcon ? "text-primary" : "text-[#667069]")}>
                            {globalShowIcon ? 'Visible' : 'Hidden'}
                          </button>
                       </div>
@@ -1248,7 +1248,7 @@ export default function App() {
                             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[10px] font-black text-white uppercase">Change Icon</div>
                           </>
                         ) : (
-                          <Plus className="w-6 h-6 text-[#8B958F] group-hover:text-primary transition-all" />
+                          <Plus className="w-6 h-6 text-[#667069] group-hover:text-primary transition-all" />
                         )}
                       </div>
                     </div>
@@ -1257,7 +1257,7 @@ export default function App() {
                     <div className="space-y-3 pt-4 border-t border-black/10">
                       <div className="flex justify-between items-center">
                          <label className="control-label uppercase">Social Proof</label>
-                         <button onClick={() => setGlobalShowBadge(!globalShowBadge)} className={cn("text-[9px] font-black uppercase tracking-widest", globalShowBadge ? "text-primary" : "text-[#8B958F]")}>
+                         <button onClick={() => setGlobalShowBadge(!globalShowBadge)} className={cn("text-[9px] font-black uppercase tracking-widest", globalShowBadge ? "text-primary" : "text-[#667069]")}>
                            {globalShowBadge ? 'Enabled' : 'Disabled'}
                          </button>
                       </div>
@@ -1383,7 +1383,7 @@ export default function App() {
                           {index + 1}
                         </div>
                       </div>
-                      <p className="text-[8px] text-[#8B958F] truncate text-center font-black uppercase tracking-tighter px-1">
+                      <p className="text-[8px] text-[#667069] truncate text-center font-black uppercase tracking-tighter px-1">
                         Screen {index + 1}
                       </p>
                     </Reorder.Item>

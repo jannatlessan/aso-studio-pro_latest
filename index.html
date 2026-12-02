@@ -16,6 +16,13 @@
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=G-T911X372DP';
           document.head.appendChild(s);
+          // Microsoft Clarity (heatmaps and session recordings; form fields masked), same trigger as gtag.
+          document.querySelectorAll('input,select,textarea').forEach(function (el) { el.setAttribute('data-clarity-mask', 'True'); });
+          (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+          })(window, document, 'clarity', 'script', 'zmrh4fqker');
         }
         evs.forEach(function (e) { addEventListener(e, load, { capture: true, passive: true, once: true }); });
         addEventListener('load', function () {

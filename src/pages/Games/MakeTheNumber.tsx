@@ -167,7 +167,7 @@ function Board({ puzzle, onSolved }: { puzzle: TargetPuzzle; onSolved: (slips: n
   return (
     <div className="relative select-none">
       <div className="flex flex-col items-center">
-        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8B958F]">Target</span>
+        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#667069]">Target</span>
         <div className={`mt-1 inline-flex items-center justify-center min-w-[6rem] px-5 h-16 rounded-2xl font-mono text-4xl font-bold tabular-nums ${done ? 'bg-primary text-white' : 'bg-ink text-white'}`}>
           {puzzle.target}
         </div>
@@ -189,7 +189,7 @@ function Board({ puzzle, onSolved }: { puzzle: TargetPuzzle; onSolved: (slips: n
                 ${pulse === c.id ? 'animate-[popUp_260ms_ease-out]' : ''}`}
             >
               {c.value}
-              <span className="absolute -bottom-1 right-0 text-[10px] font-sans font-semibold text-[#8B958F] hidden sm:block">{i + 1}</span>
+              <span className="absolute -bottom-1 right-0 text-[10px] font-sans font-semibold text-[#667069] hidden sm:block">{i + 1}</span>
             </button>
           );
         })}
@@ -215,7 +215,7 @@ function Board({ puzzle, onSolved }: { puzzle: TargetPuzzle; onSolved: (slips: n
         {msg ? (
           <span className={msg.bad ? 'text-[#B91C1C]' : 'text-[#55605B]'}>{msg.text}</span>
         ) : (
-          <span className="text-[#8B958F]">{first === null ? 'Use every number once.' : op ? 'Now tap the second number.' : 'Now pick a sign.'}</span>
+          <span className="text-[#667069]">{first === null ? 'Use every number once.' : op ? 'Now tap the second number.' : 'Now pick a sign.'}</span>
         )}
       </p>
 

@@ -169,7 +169,7 @@ export default function TriviaQuiz() {
             <span className="px-2.5 py-1 rounded-full bg-mint border border-primary/20 text-primary">
               {question.topic}
             </span>
-            <span className="text-[#8B958F]">
+            <span className="text-[#667069]">
               Question {Math.min(index + 1, QUESTION_COUNT)} of {QUESTION_COUNT}
             </span>
           </div>
@@ -191,7 +191,7 @@ export default function TriviaQuiz() {
                       : locked && isChosen
                       ? 'border-[#F0A9A9] bg-[#FDE2E2] text-[#B91C1C]'
                       : locked
-                      ? 'border-black/10 bg-white text-[#8B958F]'
+                      ? 'border-black/10 bg-white text-[#667069]'
                       : 'border-black/10 bg-white text-ink hover:border-primary/40 hover:bg-mint/40 active:scale-[0.99]'
                   }`}
                 >

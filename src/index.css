@@ -7,7 +7,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* TechzQuad-style brand green */
-  --color-primary: #0E9D52;
+  --color-primary: #0A7A3F; /* AA (>=4.5:1) on white/mint for text and white-on-fill; dark grounds restore the brighter #0E9D52 below */
   --color-primary-light: #2EBA6B;
   --color-primary-dark: #006622;
   --color-secondary: #0E9D52;
@@ -27,6 +27,11 @@
   --color-border: var(--border);
 }
 
+/* Dark grounds (#08080A / #0A0C0B pages, nav, footer): the brighter brand green reads better there. */
+[class*="bg-[#08080A]"], [class*="bg-[#0A0C0B]"], .dark-ground {
+  --color-primary: #0E9D52;
+}
+
 :root {
   /* Global App Theme — TechzQuad-style light workspace, ink text, brand green accent */
   --bg: #FFFFFF;
@@ -37,7 +42,7 @@
   --surface-mint: #E8F9EE;
   --text: #101312;
   --text-secondary: #55605B;
-  --text-tertiary: #8B958F;
+  --text-tertiary: #667069;
   --border: rgba(16, 19, 18, 0.10);
   --border-soft: rgba(16, 19, 18, 0.06);
   --accent: #0E9D52;
@@ -189,7 +194,7 @@ code, kbd, pre, .font-mono {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--color-primary);
   color: #ffffff !important;
   font-weight: 600;
   font-size: 0.875rem;
@@ -205,7 +210,7 @@ code, kbd, pre, .font-mono {
 }
 
 .btn-primary:hover {
-  background: var(--color-primary-light);
+  background: var(--color-primary-dark);
   color: #ffffff !important;
   transform: translateY(-1px);
 }

@@ -67,7 +67,7 @@ export default function GameShell({
         keywords={keywords ?? `${title.toLowerCase()}, free online game, browser game, play ${title.toLowerCase()} online`}
       />
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 pb-16">
         <Link
           to="/games"
           className="inline-flex items-center gap-2 text-sm text-[#55605B] hover:text-primary transition-colors group"
@@ -89,7 +89,7 @@ export default function GameShell({
                 key={stat.label}
                 className="shrink-0 px-3.5 py-2 rounded-xl border border-black/10 bg-[#F6F8F7] text-center min-w-[72px]"
               >
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#8B958F]">{stat.label}</div>
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#667069]">{stat.label}</div>
                 <div
                   className={`text-lg font-bold tabular-nums leading-tight ${
                     stat.accent ? 'text-primary' : 'text-ink'
@@ -116,6 +116,7 @@ export default function GameShell({
           )}
           <button
             onClick={onRestart}
+            aria-label={restartLabel}
             className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-dark active:scale-95 transition-all shadow-sm shadow-primary/20"
           >
             <RotateCcw className="w-4 h-4" />
@@ -144,7 +145,7 @@ export default function GameShell({
         </section>
 
         <RelatedGames currentPath={`/games/${slug}`} />
-      </div>
+      </main>
 
       <Footer />
     </div>

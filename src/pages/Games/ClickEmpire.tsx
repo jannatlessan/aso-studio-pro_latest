@@ -177,7 +177,7 @@ export default function ClickEmpire() {
               style={{ width: `${Math.min(100, (earned / GOAL) * 100)}%` }}
             />
           </div>
-          <div className="mt-1.5 flex justify-between text-[11px] text-[#8B958F] font-medium">
+          <div className="mt-1.5 flex justify-between text-[11px] text-[#667069] font-medium">
             <span>{format(earned)} earned</span>
             <span>{GOAL.toLocaleString()} goal</span>
           </div>
@@ -201,7 +201,7 @@ export default function ClickEmpire() {
               >
                 <span
                   className={`w-9 h-9 shrink-0 rounded-lg border inline-flex items-center justify-center ${
-                    affordable ? 'border-primary/20 bg-mint text-primary' : 'border-black/10 bg-white text-[#8B958F]'
+                    affordable ? 'border-primary/20 bg-mint text-primary' : 'border-black/10 bg-white text-[#667069]'
                   }`}
                 >
                   {upgrade.tap ? <MousePointerClick className="w-4 h-4" /> : <TrendingUp className="w-4 h-4" />}
@@ -209,13 +209,13 @@ export default function ClickEmpire() {
                 <span className="flex-1 min-w-0">
                   <span className="block text-sm font-semibold text-ink">
                     {upgrade.name}
-                    {level > 0 && <span className="text-[#8B958F] font-medium"> · lvl {level}</span>}
+                    {level > 0 && <span className="text-[#667069] font-medium"> · lvl {level}</span>}
                   </span>
                   <span className="block text-xs text-[#55605B]">{upgrade.blurb}</span>
                 </span>
                 <span
                   className={`shrink-0 text-xs font-bold tabular-nums ${
-                    affordable ? 'text-primary' : 'text-[#8B958F]'
+                    affordable ? 'text-primary' : 'text-[#667069]'
                   }`}
                 >
                   {format(cost)}
@@ -225,7 +225,7 @@ export default function ClickEmpire() {
           })}
         </div>
 
-        <p className="text-center text-[11px] text-[#8B958F]">{taps.toLocaleString()} taps this run</p>
+        <p className="text-center text-[11px] text-[#667069]">{taps.toLocaleString()} taps this run</p>
 
         <GameOverlay
           show={won && !winDismissed}

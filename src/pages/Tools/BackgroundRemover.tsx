@@ -568,7 +568,7 @@ export default function BackgroundRemover() {
                 <div>
                   <h3 className="text-xl font-bold text-ink mb-2">Upload Source Image</h3>
                   <p className="text-sm text-[#55605B] font-medium">Drag & drop your file here, or click to browse</p>
-                  <p className="text-xs text-[#8B958F] mt-2 font-mono">Supports JPG, PNG, WEBP (Max 25MB)</p>
+                  <p className="text-xs text-[#667069] mt-2 font-mono">Supports JPG, PNG, WEBP (Max 25MB)</p>
                 </div>
               </div>
             </div>
@@ -620,7 +620,7 @@ export default function BackgroundRemover() {
                  <h3 className="text-xl font-bold text-ink">AI Engine Stalled</h3>
                  <p className="text-sm text-[#55605B] leading-relaxed font-mono break-words">{errorMsg}</p>
                  {retryCount > 0 && (
-                   <p className="text-xs text-[#8B958F] pt-2">Attempt {retryCount} of {RETRY_CONFIG.maxAttempts}</p>
+                   <p className="text-xs text-[#667069] pt-2">Attempt {retryCount} of {RETRY_CONFIG.maxAttempts}</p>
                  )}
               </div>
               <div className="flex flex-col sm:flex-row gap-3 pt-4">
@@ -699,7 +699,7 @@ export default function BackgroundRemover() {
                </div>
 
                {/* Controls Hint */}
-               <div className="absolute top-6 left-6 text-[10px] uppercase tracking-widest font-black text-[#8B958F] flex items-center gap-2">
+               <div className="absolute top-6 left-6 text-[10px] uppercase tracking-widest font-black text-[#667069] flex items-center gap-2">
                  <Move className="w-4 h-4" /> Click and Drag Subject freely
                </div>
             </div>

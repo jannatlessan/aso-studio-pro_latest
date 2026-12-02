@@ -97,7 +97,7 @@ export default function RelatedTools({ currentPath }: { currentPath: string }) {
                 {link.desc}
               </p>
             </div>
-            <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#8B958F] group-hover:text-primary transition-colors">
+            <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#667069] group-hover:text-primary transition-colors">
               Open Tool <ChevronRight className="w-3 h-3" />
             </span>
           </Link>

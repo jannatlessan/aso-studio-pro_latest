@@ -48,8 +48,7 @@ export default function PomodoroTimer() {
     <div className="min-h-screen bg-white text-ink p-5 sm:p-8 md:p-12 selection:bg-primary/20 transform-gpu">
       <SEO title="Pomodoro Timer | ShaadDev Studio" description="Sleek customizable Pomodoro timer for productivity." url="https://shaaddev.studio/tools/pomodoro-timer" keywords="pomodoro timer, 25 5 timer, productivity clock" />
 
-<div className="max-w-4xl mx-auto space-y-8">
-        <button onClick={handleBackClick} className="mt-8 inline-flex items-center gap-2 text-sm text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
+<main className="max-w-4xl mx-auto space-y-8">        <button onClick={handleBackClick} className="mt-8 inline-flex items-center gap-2 text-sm text-[#55605B] hover:text-primary transition-colors" title={isToolUsed ? "(Click to reset)" : undefined}>
           <ArrowLeft className="w-4 h-4" /> {isToolUsed ? 'Pomodoro Timer' : 'Back to Tools'}
         </button>
         <div className="text-center mt-12 mb-8">
@@ -57,7 +56,7 @@ export default function PomodoroTimer() {
             <button onClick={() => setTimer(25, 'focus')} className={`px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all ${mode === 'focus' ? 'bg-primary text-white shadow-lg scale-105' : 'text-[#55605B] hover:bg-black/[0.04]'}`}>
               <Briefcase size={18}/> Focus Loop
             </button>
-            <button onClick={() => setTimer(5, 'break')} className={`px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all ${mode === 'break' ? 'bg-primary-light text-white shadow-lg scale-105' : 'text-[#55605B] hover:bg-black/[0.04]'}`}>
+            <button onClick={() => setTimer(5, 'break')} className={`px-6 py-3 rounded-xl font-bold flex items-center gap-2 transition-all ${mode === 'break' ? 'bg-primary text-white shadow-lg scale-105' : 'text-[#55605B] hover:bg-black/[0.04]'}`}>
               <Coffee size={18}/> Short Break
             </button>
           </div>
@@ -74,12 +73,12 @@ export default function PomodoroTimer() {
             <button onClick={toggle} className="bg-primary text-white px-12 py-5 rounded-2xl font-black flex items-center gap-3 hover:bg-primary-dark transition-all hover:scale-105 text-2xl shadow-xl shadow-primary/20">
               {isActive ? <Pause size={28}/> : <Play size={28}/>} {isActive ? 'PAUSE' : 'START'}
             </button>
-            <button onClick={() => setTimer(mode === 'focus' ? 25 : 5, mode)} className="bg-black/[0.04] border border-black/10 text-ink px-8 py-5 rounded-2xl font-bold flex items-center gap-2 hover:bg-black/[0.08] transition-all hover:scale-105 text-xl">
+            <button onClick={() => setTimer(mode === 'focus' ? 25 : 5, mode)} aria-label="Reset timer" className="bg-black/[0.04] border border-black/10 text-ink px-8 py-5 rounded-2xl font-bold flex items-center gap-2 hover:bg-black/[0.08] transition-all hover:scale-105 text-xl">
               <RotateCcw size={24}/>
             </button>
           </div>
         </div>
-      </div>
+      </main>
 
       <div className="max-w-4xl mx-auto mt-16 mb-8 px-4">
             <article className="glass-panel p-6 sm:p-8 rounded-2xl bg-white border border-black/10 shadow-sm shadow-black/[0.02] space-y-6 text-sm sm:text-base text-[#55605B] leading-relaxed font-sans">

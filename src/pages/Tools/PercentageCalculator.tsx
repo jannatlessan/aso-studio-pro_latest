@@ -66,11 +66,11 @@ export default function PercentageCalculator() {
 
 <div className="space-y-8">
             <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-black/10 bg-white flex flex-wrap items-center gap-6 text-xl md:text-2xl shadow-sm shadow-black/[0.02]">
-              <span className="font-bold text-[#8B958F]">What is</span>
+              <span className="font-bold text-[#667069]">What is</span>
               <input type="number" value={valThe} onChange={e=>setValThe(e.target.value)} className="bg-[#F6F8F7] border border-black/10 rounded-xl p-4 w-32 text-center text-ink focus:border-primary outline-none font-black" placeholder="25" />
-              <span className="font-bold text-[#8B958F]">% of</span>
+              <span className="font-bold text-[#667069]">% of</span>
               <input type="number" value={valOf} onChange={e=>setValOf(e.target.value)} className="bg-[#F6F8F7] border border-black/10 rounded-xl p-4 w-40 text-center text-ink focus:border-primary outline-none font-black" placeholder="500" />
-              <span className="font-bold text-[#8B958F]">?</span>
+              <span className="font-bold text-[#667069]">?</span>
               <div className="ml-auto flex items-center bg-mint text-primary px-8 py-4 rounded-2xl font-black border border-primary/30 min-w-[120px] justify-center">
                 {ans1}
               </div>
@@ -78,9 +78,9 @@ export default function PercentageCalculator() {
 
             <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-black/10 bg-white flex flex-wrap items-center gap-6 text-xl md:text-2xl shadow-sm shadow-black/[0.02]">
               <input type="number" value={part} onChange={e=>setPart(e.target.value)} className="bg-[#F6F8F7] border border-black/10 rounded-xl p-4 w-40 text-center text-ink focus:border-primary outline-none font-black" placeholder="25" />
-              <span className="font-bold text-[#8B958F]">is what % of</span>
+              <span className="font-bold text-[#667069]">is what % of</span>
               <input type="number" value={whole} onChange={e=>setWhole(e.target.value)} className="bg-[#F6F8F7] border border-black/10 rounded-xl p-4 w-40 text-center text-ink focus:border-primary outline-none font-black" placeholder="100" />
-              <span className="font-bold text-[#8B958F]">?</span>
+              <span className="font-bold text-[#667069]">?</span>
               <div className="ml-auto flex items-center bg-mint text-primary px-8 py-4 rounded-2xl font-black border border-primary/30 min-w-[120px] justify-center gap-2">
                 {ans2.toFixed(3).replace(/.?0+$/, '')} <Percent size={20}/>
               </div>

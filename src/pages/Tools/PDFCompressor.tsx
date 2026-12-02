@@ -3,7 +3,6 @@ import {
   Minimize, Download, Upload, ChevronLeft, RefreshCcw, Settings2, Trash2, Loader2,
   CheckCircle2, Eye, Archive, ShieldCheck, Sparkles, FileText, AlertCircle, ExternalLink
 } from 'lucide-react';
-import JSZip from 'jszip';
 import { useToolNavigation } from '../../hooks/useToolNavigation';
 import { compressPdf, CompressMode } from '../../lib/pdfCompress';
 import { renderPages, RenderedPdf } from '../../lib/pdfThumbnail';
@@ -242,6 +241,7 @@ export default function PDFCompressor() {
     if (!done.length) return;
     setZipping(true);
     try {
+      const { default: JSZip } = await import('jszip');
       const zip = new JSZip();
       const usedNames = new Map<string, number>();
       done.forEach((item) => {
@@ -315,7 +315,7 @@ export default function PDFCompressor() {
               <div className="w-14 h-14 mx-auto rounded-2xl bg-mint border border-primary/30 flex items-center justify-center mb-4">
                 <Upload className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="font-bold text-ink">Add PDF files</h3>
+              <h2 className="font-bold text-ink">Add PDF files</h2>
               <p className="text-sm text-[#55605B] mt-1">Drag & drop or click to browse. Multiple files supported.</p>
             </div>
 
@@ -345,7 +345,7 @@ export default function PDFCompressor() {
                           <FileText className="w-4 h-4 text-primary" />
                         </div>
                         <div className="flex-1 min-w-0 space-y-2">
-                          <div className="text-[11px] font-mono text-[#8B958F] truncate">{item.file.name} · {formatBytes(item.originalSize)}</div>
+                          <div className="text-[11px] font-mono text-[#667069] truncate">{item.file.name} · {formatBytes(item.originalSize)}</div>
                           <div className="flex items-center gap-2">
                             <input
                               type="text"
@@ -354,10 +354,10 @@ export default function PDFCompressor() {
                               aria-label="Output file name"
                               className="flex-1 min-w-0 bg-[#F6F8F7] border border-black/10 rounded-lg px-3 py-1.5 text-sm text-ink focus:outline-none focus:border-primary"
                             />
-                            <span className="text-xs font-mono text-[#8B958F]">.pdf</span>
+                            <span className="text-xs font-mono text-[#667069]">.pdf</span>
                           </div>
                         </div>
-                        <button onClick={() => removeItem(item.id)} className="p-1.5 rounded-full text-[#8B958F] hover:text-red-600 hover:bg-red-50 transition-colors" aria-label="Remove file">
+                        <button onClick={() => removeItem(item.id)} className="p-1.5 rounded-full text-[#667069] hover:text-red-600 hover:bg-red-50 transition-colors" aria-label="Remove file">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -418,7 +418,7 @@ export default function PDFCompressor() {
               return (
                 <div className="bg-white rounded-3xl border border-black/10 shadow-sm p-5 space-y-3">
                   <h2 className="font-black text-xs uppercase tracking-widest text-ink">Preview · {previewItem.name}.pdf</h2>
-                  <p className="text-[11px] text-[#8B958F] -mt-1">Scroll each panel to flip through the pages. Tap <span className="font-semibold">Open</span> for the full PDF.</p>
+                  <p className="text-[11px] text-[#667069] -mt-1">Scroll each panel to flip through the pages. Tap <span className="font-semibold">Open</span> for the full PDF.</p>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {sides.map((side, idx) => (
                       <div key={idx} className="space-y-2">
@@ -430,7 +430,7 @@ export default function PDFCompressor() {
                         </div>
                         <div className="w-full h-[360px] sm:h-[480px] rounded-xl border border-black/10 bg-[#F6F8F7] overflow-auto overscroll-contain">
                           {matched && preview.failed ? (
-                            <div className="h-full flex items-center justify-center text-xs text-[#8B958F] p-4 text-center">Preview unavailable — tap Open to view the PDF.</div>
+                            <div className="h-full flex items-center justify-center text-xs text-[#667069] p-4 text-center">Preview unavailable — tap Open to view the PDF.</div>
                           ) : side.doc ? (
                             <div className="p-2 space-y-2">
                               {side.doc.pages.map((src, p) => (
@@ -440,11 +440,11 @@ export default function PDFCompressor() {
                                 </div>
                               ))}
                               {side.doc.truncated && (
-                                <div className="text-center text-[10px] text-[#8B958F] py-2">First {side.doc.pages.length} of {side.doc.total} pages shown — tap Open for all.</div>
+                                <div className="text-center text-[10px] text-[#667069] py-2">First {side.doc.pages.length} of {side.doc.total} pages shown — tap Open for all.</div>
                               )}
                             </div>
                           ) : (
-                            <div className="h-full flex flex-col items-center justify-center gap-2 text-[#8B958F]">
+                            <div className="h-full flex flex-col items-center justify-center gap-2 text-[#667069]">
                               <Loader2 className="w-5 h-5 animate-spin" />
                               <span className="text-[10px]">Rendering pages…</span>
                             </div>
@@ -469,11 +469,11 @@ export default function PDFCompressor() {
               <div className="grid grid-cols-2 gap-2">
                 <button onClick={() => setMode('lossless')} className={`p-3 rounded-xl border text-left transition-all ${mode === 'lossless' ? 'bg-mint border-primary text-primary' : 'bg-white border-black/10 text-[#55605B] hover:bg-mint'}`}>
                   <div className="text-[11px] font-black uppercase tracking-widest">Lossless</div>
-                  <div className="text-[11px] mt-1 leading-snug opacity-80">Restructures the file only. Zero quality change.</div>
+                  <div className="text-[11px] mt-1 leading-snug">Restructures the file only. Zero quality change.</div>
                 </button>
                 <button onClick={() => setMode('smart')} className={`p-3 rounded-xl border text-left transition-all ${mode === 'smart' ? 'bg-mint border-primary text-primary' : 'bg-white border-black/10 text-[#55605B] hover:bg-mint'}`}>
                   <div className="text-[11px] font-black uppercase tracking-widest">Smart</div>
-                  <div className="text-[11px] mt-1 leading-snug opacity-80">Re-encodes embedded photos for maximum savings.</div>
+                  <div className="text-[11px] mt-1 leading-snug">Re-encodes embedded photos for maximum savings.</div>
                 </button>
               </div>
 
@@ -489,11 +489,11 @@ export default function PDFCompressor() {
                           className={`p-2.5 rounded-lg border text-left transition-all ${presetId === preset.id ? 'bg-mint border-primary text-primary' : 'bg-white border-black/10 text-[#55605B] hover:bg-mint'}`}
                         >
                           <div className="text-[11px] font-black uppercase tracking-wider">{preset.label}</div>
-                          <div className="text-[10px] mt-0.5 leading-snug opacity-80">{preset.hint}</div>
+                          <div className="text-[10px] mt-0.5 leading-snug">{preset.hint}</div>
                         </button>
                       ))}
                     </div>
-                    <p className="text-[10px] text-[#8B958F]">Already-compressed files need a stronger level to shrink further. Try <span className="font-semibold text-[#55605B]">Small</span> or <span className="font-semibold text-[#55605B]">Smallest</span> if High quality shows no savings.</p>
+                    <p className="text-[10px] text-[#667069]">Already-compressed files need a stronger level to shrink further. Try <span className="font-semibold text-[#55605B]">Small</span> or <span className="font-semibold text-[#55605B]">Smallest</span> if High quality shows no savings.</p>
                   </div>
 
                   <details className="group">
@@ -507,7 +507,7 @@ export default function PDFCompressor() {
                           <span className="text-primary">{Math.round(jpegQuality * 100)}%</span>
                         </div>
                         <input type="range" min="0.3" max="0.95" step="0.05" value={jpegQuality} onChange={(e) => { setJpegQuality(parseFloat(e.target.value)); setPresetId('custom'); }} className="w-full accent-primary" />
-                        <p className="text-[10px] text-[#8B958F]">Higher keeps more detail. 85–90% is visually lossless for most photos.</p>
+                        <p className="text-[10px] text-[#667069]">Higher keeps more detail. 85–90% is visually lossless for most photos.</p>
                       </div>
                       <div className="space-y-2">
                         <div className="text-[10px] font-bold uppercase tracking-widest text-[#55605B]">Max photo size</div>
@@ -536,11 +536,11 @@ export default function PDFCompressor() {
               {items.length > 0 && (
                 <div className="grid grid-cols-2 gap-3 pt-4 border-t border-black/10 text-center">
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-[#8B958F]">Original total</div>
+                    <div className="text-[10px] font-bold uppercase tracking-widest text-[#667069]">Original total</div>
                     <div className="text-lg font-bold text-ink">{formatBytes(totalOriginal)}</div>
                   </div>
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-widest text-[#8B958F]">Compressed total</div>
+                    <div className="text-[10px] font-bold uppercase tracking-widest text-[#667069]">Compressed total</div>
                     <div className="text-lg font-bold text-primary">{doneCount ? `${formatBytes(totalResult)} (−${totalSavings}%)` : '—'}</div>
                   </div>
                 </div>
@@ -554,7 +554,7 @@ export default function PDFCompressor() {
             <div className="bg-[#F6F8F7] rounded-3xl border border-black/10 p-6 space-y-3">
               <div className="flex items-center gap-2 text-primary">
                 <Sparkles className="w-4 h-4" />
-                <h3 className="font-black text-xs uppercase tracking-widest">How it stays high quality</h3>
+                <h2 className="font-black text-xs uppercase tracking-widest">How it stays high quality</h2>
               </div>
               <p className="text-sm text-[#55605B] leading-relaxed">
                 Lossless mode rewrites the PDF's internal structure (object streams), so text, vectors, fonts and images stay byte-identical. Smart mode only touches JPEG photos, and only keeps a re-encoded image when it is actually smaller, so the file never gets bigger.
@@ -576,7 +576,7 @@ export default function PDFCompressor() {
             Under the hood, the compressor goes well beyond a basic re-save. <strong>Lossless mode</strong> rebuilds the PDF's internal structure using object streams, keeping text, fonts, and vectors byte-for-byte identical. <strong>Smart mode</strong> re-encodes the embedded photos that usually dominate a PDF's size — including JPEGs tagged with ICC colour profiles and images wrapped in Flate compression that most tools skip — using the high-efficiency MozJPEG encoder, and it only keeps a re-encoded image when it actually comes out smaller, so your file never grows.
           </p>
 
-          <h3 className="text-lg font-semibold text-ink mt-8 mb-4">How to Use</h3>
+          <h2 className="text-lg font-semibold text-ink mt-8 mb-4">How to Use</h2>
           <ol className="list-decimal pl-5 space-y-3">
             <li><strong>Add your PDFs:</strong> Drag and drop one or many PDF files into the upload zone — everything is processed locally.</li>
             <li><strong>Choose a compression level:</strong> Keep <em>High quality</em> for visually lossless results, or pick <em>Small</em> / <em>Smallest</em> when a file is already optimised and you need a bigger reduction.</li>
@@ -584,7 +584,7 @@ export default function PDFCompressor() {
             <li><strong>Download:</strong> Save each compressed PDF individually, or grab them all at once as a ZIP.</li>
           </ol>
 
-          <h3 className="text-lg font-semibold text-ink mt-8 mb-4">Frequently Asked Questions (FAQ)</h3>
+          <h2 className="text-lg font-semibold text-ink mt-8 mb-4">Frequently Asked Questions (FAQ)</h2>
           <div className="space-y-4">
             <div>
               <strong className="text-ink block">1. Are my PDFs uploaded anywhere?</strong>

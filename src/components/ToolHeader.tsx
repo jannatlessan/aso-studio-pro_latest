@@ -26,7 +26,7 @@ export const ToolHeader = ({ toolName, isToolUsed, onBackClick, statusBadge }: T
           {isToolUsed ? (
             <span>
               {toolName}
-              <span className="text-xs text-[#8B958F] ml-2">(Reset)</span>
+              <span className="text-xs text-[#667069] ml-2">(Reset)</span>
             </span>
           ) : (
             'Back to Tools'

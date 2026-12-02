@@ -67,7 +67,7 @@ export default function GamesList() {
 
       <Nav />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-32 pb-16 space-y-10" ref={containerRef}>
+      <main className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-32 pb-16 space-y-10" ref={containerRef}>
         <div className="space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mint border border-primary/15 text-xs font-medium text-primary w-fit">
             <Gamepad2 className="w-3.5 h-3.5" />
@@ -85,12 +85,12 @@ export default function GamesList() {
         <div className="space-y-3">
           <div className="relative max-w-2xl">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-              <Search className="w-4 h-4 text-[#8B958F]" />
+              <Search className="w-4 h-4 text-[#667069]" />
             </div>
             <input
               ref={searchInputRef}
               type="text"
-              className="w-full bg-white border border-black/10 rounded-xl py-3 pl-11 pr-14 text-sm text-ink placeholder-[#8B958F] focus:border-primary/50 focus:ring-1 focus:ring-primary/50 focus:outline-none transition-all shadow-sm shadow-black/[0.02]"
+              className="w-full bg-white border border-black/10 rounded-xl py-3 pl-11 pr-14 text-sm text-ink placeholder-[#667069] focus:border-primary/50 focus:ring-1 focus:ring-primary/50 focus:outline-none transition-all shadow-sm shadow-black/[0.02]"
               placeholder="Search games... (Cmd+K)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -98,7 +98,7 @@ export default function GamesList() {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-3 flex items-center text-[#8B958F] hover:text-ink transition-colors font-bold text-sm"
+                className="absolute inset-y-0 right-3 flex items-center text-[#667069] hover:text-ink transition-colors font-bold text-sm"
                 title="Clear search (ESC)"
               >
                 ✕
@@ -167,9 +167,9 @@ export default function GamesList() {
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-lg font-semibold tracking-tight leading-tight group-hover:text-primary transition-colors">
+                    <h2 className="text-lg font-semibold tracking-tight leading-tight group-hover:text-primary transition-colors">
                       {game.name}
-                    </h3>
+                    </h2>
                     <p className="text-[#55605B] text-xs leading-relaxed line-clamp-2">{game.description}</p>
                   </div>
 
@@ -185,10 +185,10 @@ export default function GamesList() {
         ) : (
           <div className="py-8 text-center space-y-4">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F6F8F7] border border-black/10">
-              <Search className="w-6 h-6 text-[#8B958F]" />
+              <Search className="w-6 h-6 text-[#667069]" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-lg font-semibold text-ink">No games found</h3>
+              <h2 className="text-lg font-semibold text-ink">No games found</h2>
               <p className="text-[#55605B] max-w-md mx-auto text-xs">
                 Nothing matches "<span className="font-semibold text-ink">{searchQuery}</span>"
                 {selectedGenre && ` in ${selectedGenre}`}. Try a different search or clear the filters.
@@ -210,7 +210,7 @@ export default function GamesList() {
           Every game runs fully client-side, so there is no server keeping score — your best results are
           saved privately in your own browser.
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

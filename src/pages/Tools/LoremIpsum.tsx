@@ -79,7 +79,7 @@ export default function LoremIpsum() {
         <div className="glass-panel p-8 sm:p-12 rounded-[2rem] border border-black/10 bg-white shadow-lg shadow-black/[0.03] space-y-8">
             <div className="flex flex-col sm:flex-row gap-6 items-center bg-[#F6F8F7] p-4 rounded-3xl border border-black/10">
                 <div className="flex-1 flex gap-4 items-center pl-4">
-                    <span className="font-bold text-[#8B958F] whitespace-nowrap">Paragraphs:</span>
+                    <span className="font-bold text-[#667069] whitespace-nowrap">Paragraphs:</span>
                     <input type="number" min="1" max="50" value={paras} onChange={(e) => {setParas(Number(e.target.value)); generate()}} className="bg-transparent border-b border-black/20 text-ink w-20 text-center text-xl font-bold py-1 focus:border-primary outline-none" />
                 </div>
                 <div className="flex gap-4 w-full sm:w-auto">
