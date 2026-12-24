@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sum Rush: free number sum game in your browser | Shaad Dev Studio</title>
+<meta name="description" content="Sum Rush is a free sum game and quick mental math game online: tap tiles that add up to the target before time runs out. No download, no sign-up.">
+<link rel="canonical" href="https://shaaddev.studio/games/sum-rush">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A0C0B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shaad Dev Studio">
+<meta property="og:title" content="Sum Rush: free quick math game you can play in your browser">
+<meta property="og:description" content="Sum Rush is a free sum game and quick mental math game online: tap tiles that add up to the target before time runs out. No download, no sign-up.">
+<meta property="og:url" content="https://shaaddev.studio/games/sum-rush">
+<meta property="og:image" content="https://shaaddev.studio/games/sum-rush/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sum Rush game screen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sum Rush: free quick math game in your browser">
+<meta name="twitter:description" content="Sum Rush is a free sum game and quick mental math game online: tap tiles that add up to the target before time runs out. No download, no sign-up.">
+<meta name="twitter:image" content="https://shaaddev.studio/games/sum-rush/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/outfit-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/games/_shared/kit.css">
+<style>.stage{--stage-bg:#FFF1D6}
+.stage.dom{height:auto;min-height:0;--stage-ink:#1B1A17}
+.sr{padding:12px;display:flex;flex-direction:column;gap:10px;max-width:min(520px,calc((100svh - 330px) * .82));min-width:min(100%,280px);margin:0 auto}
+.sr-modes{display:flex;gap:6px}
+.sr-mode{flex:1;min-height:40px;border:1px solid rgba(27,26,23,.2);background:#fff;border-radius:8px;font:600 14px/1 var(--text);color:#1B1A17;cursor:pointer}
+.sr-mode[aria-pressed="true"]{background:#1B1A17;color:#fff;border-color:#1B1A17}
+.sr-top{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:8px;margin:0}
+.sr-box{margin:0;background:#fff;border-radius:8px;padding:6px 10px;border:1px solid rgba(27,26,23,.12);min-width:0}
+.sr-box .k{display:block;font:600 12px/1.2 var(--text);color:#6A5F52}
+.sr-box .v{display:block;font:800 clamp(26px,7vw,40px)/1.05 var(--mono);font-variant-numeric:tabular-nums;color:#1B1A17}
+.sr-target{background:#E4572E;border-color:#E4572E}
+.sr-target .k,.sr-target .v{color:#fff}
+.sr-carry{display:block;font:600 11px/1.2 var(--text);color:#17806F;min-height:13px}
+.sr-bar{height:8px;background:rgba(27,26,23,.12);border-radius:4px;overflow:hidden}
+.sr-bar i{display:block;height:100%;background:#17A398;transform-origin:left;transition:transform .2s linear}
+.sr-bar i.is-low{background:#E4572E}
+.sr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sr-tile{position:relative;aspect-ratio:1;min-height:56px;border:0;border-radius:10px;background:#fff;box-shadow:0 3px 0 rgba(27,26,23,.18);font:800 clamp(24px,7vw,36px)/1 var(--mono);color:#1B1A17;cursor:pointer;touch-action:manipulation}
+.sr-tile:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(27,26,23,.18)}
+.sr-tile.is-picked{background:#17A398;color:#fff;box-shadow:inset 0 0 0 3px #1B1A17}
+.sr-tile .o{position:absolute;top:4px;left:6px;font:700 12px/1 var(--text);opacity:.9}
+.sr-tile.is-hint{box-shadow:0 0 0 3px #E4572E,0 3px 0 rgba(27,26,23,.18)}
+.sr-tile.is-new{animation:sr-in .22s ease-out}
+.sr-tile:disabled{cursor:default}
+.sr-tile:focus-visible{outline:3px solid #1B1A17;outline-offset:2px}
+@keyframes sr-in{from{transform:translateY(-10px);opacity:.2}to{transform:none;opacity:1}}
+.sr-msg{margin:0;min-height:24px;text-align:center;font:800 18px/1.3 var(--display);color:#1B1A17}
+.sr-msg.is-spill{color:#B3401F}
+.sr-msg.go{animation:sr-pop .5s ease-out}
+@keyframes sr-pop{0%{transform:scale(1.25)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.sr-tile.is-new,.sr-msg.go{animation:none}.sr-bar i{transition:none}}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Sum Rush", "description": "Sum Rush is a free sum game and quick mental math game online: tap tiles that add up to the target before time runs out. No download, no sign-up.", "url": "https://shaaddev.studio/games/sum-rush", "image": "https://shaaddev.studio/games/sum-rush/og.jpg", "genre": "Number puzzle", "gamePlatform": "Web browser", "operatingSystem": "Any (web browser)", "applicationCategory": "Game", "playMode": "SinglePlayer", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "author": {"@type": "Organization", "name": "Shaad Dev Studio", "url": "https://shaaddev.studio"}, "publisher": {"@type": "Organization", "name": "Shaad Dev Studio", "url": "https://shaaddev.studio"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Sum Rush work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Once the page has loaded, the game makes no network requests, so it keeps working in that tab if your connection drops. Opening or reloading the page needs a connection."}}, {"@type": "Question", "name": "Is my score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your best score is saved in your browser's local storage on this device only. It is never sent to us or anyone else; clearing this site's data removes it."}}, {"@type": "Question", "name": "Is Sum Rush free? Are there ads?", "acceptedAnswer": {"@type": "Answer", "text": "It is free to play, with no ads, no sign-up and nothing to buy. The page has no ad or tracking scripts."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is built for touch first and fits screens from small phones up to desktop monitors. Mouse and keyboard work too."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shaaddev.studio/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://shaaddev.studio/games"}, {"@type": "ListItem", "position": 3, "name": "Originals", "item": "https://shaaddev.studio/games/originals"}, {"@type": "ListItem", "position": 4, "name": "Sum Rush", "item": "https://shaaddev.studio/games/sum-rush"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the game</a>
+<header class="top"><div class="top-in"><a class="brand" href="/">Shaad Dev <b>Studio</b></a>
+<nav aria-label="Site"><a href="/games">Games</a><a href="/games/originals" aria-current="page">Originals</a><a href="/tools">Tools</a><a href="/apps">Apps</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/games">Games</a></li><li><a href="/games/originals">Originals</a></li><li aria-current="page">Sum Rush</li></ol></nav>
+<h1>Sum Rush<span class="genre">A sum game: add up to the target, fast</span></h1>
+<div class="game">
+<section class="stage dom" id="stage" aria-label="Sum Rush game"><div class="overlay" id="ov" hidden></div></section>
+<div class="hud"><p class="stat main"><span class="k">Score</span><span class="v" id="score">0</span></p><p class="stat"><span class="k">Best</span><span class="v" id="best">0</span></p><p class="stat"><span class="k">Time</span><span class="v" id="time">0</span></p>
+<button type="button" class="btn btn-primary" id="restart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg><span class="lbl">Restart</span></button>
+<button type="button" class="btn" id="sound" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6"/></svg><span class="lbl">Sound off</span></button>
+</div>
+</div>
+<p id="sr-live" class="sr-only" aria-live="polite"></p>
+<article class="guide">
+<p class="lede">A free mental math game online: tap number tiles so they add up to the target before the 60-second clock runs out. It is a quick math game and a number sum puzzle in one, and going over is not the end: the extra spills into your next sum. Play in your browser on phone or desktop, no download.</p>
+<p><b>The twist:</b> Go over the target and the extra carries into the next sum as a head start, but your combo breaks and you lose 3 seconds.</p>
+<h2>How to play Sum Rush</h2>
+<ol><li>Press Play. A target number appears above a 4 by 4 grid of tiles from 1 to 9.</li><li>Tap tiles to add them; the sum updates as you go. Hit the target exactly to clear those tiles.</li><li>If you go over, the extra carries into the next target. The run ends when the clock reaches zero.</li></ol>
+<h2>Controls</h2>
+<ul><li><b>Touch:</b> tap a tile to add it, tap it again to take it back.</li><li><b>Mouse:</b> click tiles the same way.</li><li><b>Keyboard:</b> <kbd>Tab</kbd> into the grid, move with the arrow keys, add with <kbd>Enter</kbd> or <kbd>Space</kbd>, take back the last tile with <kbd>Backspace</kbd>.</li></ul>
+<h2>Scoring</h2>
+<p>An exact sum scores 10 points per tile used (a carried spill counts as one), times your combo. Each exact sum in a row raises the combo up to ×5 and adds 2 seconds. A spill resets the combo and costs 3 seconds. Free runs and the daily run keep separate best scores on your device.</p>
+<h2>Tips</h2>
+<ul><li>Every target can be made from 2 to 4 tiles on the board, so look for a big tile first and fill the rest.</li><li>Using more tiles in one sum scores more than a quick two-tile answer.</li><li>A spill is sometimes worth it: carrying 3 into a target of 14 leaves you needing only 11.</li><li>Stuck for six seconds? One tile of a real answer lights up to get you moving again.</li><li>The daily run gives everyone the same tiles and targets today, so it is a fair score to compare with a friend.</li></ul>
+<h2>Questions</h2>
+<dl><dt>Does Sum Rush work offline?</dt><dd>Partly. Once the page has loaded, the game makes no network requests, so it keeps working in that tab if your connection drops. Opening or reloading the page needs a connection.</dd><dt>Is my score saved?</dt><dd>Yes. Your best score is saved in your browser&#x27;s local storage on this device only. It is never sent to us or anyone else; clearing this site&#x27;s data removes it.</dd><dt>Is Sum Rush free? Are there ads?</dt><dd>It is free to play, with no ads, no sign-up and nothing to buy. The page has no ad or tracking scripts.</dd><dt>Does it work on a phone?</dt><dd>Yes. It is built for touch first and fits screens from small phones up to desktop monitors. Mouse and keyboard work too.</dd></dl>
+</article>
+<section class="more" aria-labelledby="more-h"><h2 id="more-h">More free browser games</h2><div class="cards"><a class="card" href="/games/kettle-call"><img src="/games/kettle-call/og.jpg" width="1200" height="630" alt="Kettle Call game screen" loading="lazy" decoding="async"><span class="t">Kettle Call</span><span class="d">Tap each kettle the moment it whistles. A reaction time test that gets busy fast.</span></a><a class="card" href="/games/stencil-pairs"><img src="/games/stencil-pairs/og.jpg" width="1200" height="630" alt="Stencil Pairs game screen" loading="lazy" decoding="async"><span class="t">Stencil Pairs</span><span class="d">Match each paper cut-out to the stencil it came from. Streaks earn a peek.</span></a><a class="card" href="/games/runaway-sock"><img src="/games/runaway-sock/og.jpg" width="1200" height="630" alt="Runaway Sock game screen" loading="lazy" decoding="async"><span class="t">Runaway Sock</span><span class="d">A runaway sock on the rooftops: jump chimneys, duck washing lines, score on close calls.</span></a><a class="card" href="/games/drift-pair"><img src="/games/drift-pair/og.jpg" width="1200" height="630" alt="Drift Pair game screen" loading="lazy" decoding="async"><span class="t">Drift Pair</span><span class="d">Two stones slide on ice at once. Park one to stop the other on its mark.</span></a></div></section>
+</main>
+<footer class="foot"><div class="foot-in"><span>© 2026 Shaad Dev Studio</span><a href="/games/originals">All original games</a><a href="/games">More free games</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div></footer>
+<script type="module" src="/games/sum-rush/game.js"></script>
+</body>
+</html>

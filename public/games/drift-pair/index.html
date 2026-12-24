@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drift Pair: free sliding puzzle in your browser | Shaad Dev Studio</title>
+<meta name="description" content="Drift Pair is a free logic puzzle game: two stones slide on ice at once, so use one as a wall for the other. Play online, no download, no sign-up.">
+<link rel="canonical" href="https://shaaddev.studio/games/drift-pair">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A0C0B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shaad Dev Studio">
+<meta property="og:title" content="Drift Pair: free sliding puzzle you can play in your browser">
+<meta property="og:description" content="Drift Pair is a free logic puzzle game: two stones slide on ice at once, so use one as a wall for the other. Play online, no download, no sign-up.">
+<meta property="og:url" content="https://shaaddev.studio/games/drift-pair">
+<meta property="og:image" content="https://shaaddev.studio/games/drift-pair/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Drift Pair game screen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Drift Pair: free sliding puzzle in your browser">
+<meta name="twitter:description" content="Drift Pair is a free logic puzzle game: two stones slide on ice at once, so use one as a wall for the other. Play online, no download, no sign-up.">
+<meta name="twitter:image" content="https://shaaddev.studio/games/drift-pair/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/outfit-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/games/_shared/kit.css">
+<style>.stage{--stage-bg:#12293D}.dp-bar{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:4px;z-index:3}
+.dp-bar button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:700 14px/1 var(--text);cursor:pointer;padding:0 8px;touch-action:manipulation}
+.dp-bar button:active{background:rgba(255,255,255,.3)}</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "VideoGame", "name": "Drift Pair", "description": "Drift Pair is a free logic puzzle game: two stones slide on ice at once, so use one as a wall for the other. Play online, no download, no sign-up.", "url": "https://shaaddev.studio/games/drift-pair", "image": "https://shaaddev.studio/games/drift-pair/og.jpg", "genre": "Puzzle", "gamePlatform": "Web browser", "operatingSystem": "Any (web browser)", "applicationCategory": "Game", "playMode": "SinglePlayer", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, "author": {"@type": "Organization", "name": "Shaad Dev Studio", "url": "https://shaaddev.studio"}, "publisher": {"@type": "Organization", "name": "Shaad Dev Studio", "url": "https://shaaddev.studio"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Drift Pair work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. Once the page has loaded, the game makes no network requests, so it keeps working in that tab if your connection drops. Opening or reloading the page needs a connection."}}, {"@type": "Question", "name": "Is my score saved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your best score is saved in your browser's local storage on this device only. It is never sent to us or anyone else; clearing this site's data removes it."}}, {"@type": "Question", "name": "Is Drift Pair free? Are there ads?", "acceptedAnswer": {"@type": "Answer", "text": "It is free to play, with no ads, no sign-up and nothing to buy. The page has no ad or tracking scripts."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is built for touch first and fits screens from small phones up to desktop monitors. Mouse and keyboard work too."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://shaaddev.studio/"}, {"@type": "ListItem", "position": 2, "name": "Games", "item": "https://shaaddev.studio/games"}, {"@type": "ListItem", "position": 3, "name": "Originals", "item": "https://shaaddev.studio/games/originals"}, {"@type": "ListItem", "position": 4, "name": "Drift Pair", "item": "https://shaaddev.studio/games/drift-pair"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the game</a>
+<header class="top"><div class="top-in"><a class="brand" href="/">Shaad Dev <b>Studio</b></a>
+<nav aria-label="Site"><a href="/games">Games</a><a href="/games/originals" aria-current="page">Originals</a><a href="/tools">Tools</a><a href="/apps">Apps</a></nav></div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/games">Games</a></li><li><a href="/games/originals">Originals</a></li><li aria-current="page">Drift Pair</li></ol></nav>
+<h1>Drift Pair<span class="genre">A sliding logic puzzle for two stones at once</span></h1>
+<div class="game">
+<section class="stage" id="stage" aria-label="Drift Pair game"><canvas id="c" role="img" aria-label="Drift Pair play area"></canvas><div class="overlay" id="ov" hidden></div></section>
+<div class="hud"><p class="stat main"><span class="k">Level</span><span class="v" id="score">0</span></p><p class="stat"><span class="k">Moves</span><span class="v" id="moves">0</span></p><p class="stat"><span class="k">Best</span><span class="v" id="best">0</span></p>
+<button type="button" class="btn btn-primary" id="restart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg><span class="lbl">Restart</span></button>
+<button type="button" class="btn" id="sound" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6"/></svg><span class="lbl">Sound off</span></button>
+</div>
+</div>
+<p id="sr-live" class="sr-only" aria-live="polite"></p>
+<article class="guide">
+<p class="lede">A free puzzle game online: a round stone and a square stone sit on a sheet of ice. Every swipe moves both of them until they hit a wall or each other. Park one to stop the other and get both onto their marks. It runs in your browser on phone or desktop, nothing to install.</p>
+<p><b>The twist:</b> Both stones move with every swipe, so the only way to stop one where you want is often to park the other in its path.</p>
+<h2>How to play Drift Pair</h2>
+<ol><li>Swipe, use the arrow buttons or the arrow keys. Both stones slide that way until something stops them.</li><li>Get the round stone onto the dashed ring and the square stone onto the dashed square at the same time.</li><li>Each level has a move budget. Run out and you retry the level; clear it to move on.</li></ol>
+<h2>Controls</h2>
+<ul><li><b>Touch:</b> swipe on the ice, or tap the arrow buttons.</li><li><b>Mouse:</b> drag across the ice, or click the arrow buttons.</li><li><b>Keyboard:</b> arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> to slide, <kbd>Z</kbd> to undo, <kbd>R</kbd> to restart the level.</li></ul>
+<h2>Scoring</h2>
+<p>Every level is checked by a solver, which sets its par: the fewest moves possible. Clear it in par for three stars, within two over par for two, otherwise one. A hint shows the best next move but caps that level at two stars. Your best level and current level are kept on your device.</p>
+<h2>Tips</h2>
+<ul><li>Stones stop on walls, the edge of the board and each other, never on their marks, so look for what will stop them.</li><li>Often the first job is moving one stone into place as a wall, and the real move comes after.</li><li>Undo is free. Try a direction, look where both stones end up, and step back if it is worse.</li><li>Levels are the same for everyone, so Level 12 is the same puzzle on every device.</li><li>On the very first level, an arrow shows the best move each time to teach the idea.</li></ul>
+<h2>Questions</h2>
+<dl><dt>Does Drift Pair work offline?</dt><dd>Partly. Once the page has loaded, the game makes no network requests, so it keeps working in that tab if your connection drops. Opening or reloading the page needs a connection.</dd><dt>Is my score saved?</dt><dd>Yes. Your best score is saved in your browser&#x27;s local storage on this device only. It is never sent to us or anyone else; clearing this site&#x27;s data removes it.</dd><dt>Is Drift Pair free? Are there ads?</dt><dd>It is free to play, with no ads, no sign-up and nothing to buy. The page has no ad or tracking scripts.</dd><dt>Does it work on a phone?</dt><dd>Yes. It is built for touch first and fits screens from small phones up to desktop monitors. Mouse and keyboard work too.</dd></dl>
+</article>
+<section class="more" aria-labelledby="more-h"><h2 id="more-h">More free browser games</h2><div class="cards"><a class="card" href="/games/kettle-call"><img src="/games/kettle-call/og.jpg" width="1200" height="630" alt="Kettle Call game screen" loading="lazy" decoding="async"><span class="t">Kettle Call</span><span class="d">Tap each kettle the moment it whistles. A reaction time test that gets busy fast.</span></a><a class="card" href="/games/stencil-pairs"><img src="/games/stencil-pairs/og.jpg" width="1200" height="630" alt="Stencil Pairs game screen" loading="lazy" decoding="async"><span class="t">Stencil Pairs</span><span class="d">Match each paper cut-out to the stencil it came from. Streaks earn a peek.</span></a><a class="card" href="/games/sum-rush"><img src="/games/sum-rush/og.jpg" width="1200" height="630" alt="Sum Rush game screen" loading="lazy" decoding="async"><span class="t">Sum Rush</span><span class="d">Tap tiles that add up to the target before 60 seconds run out. Over? It spills on.</span></a><a class="card" href="/games/runaway-sock"><img src="/games/runaway-sock/og.jpg" width="1200" height="630" alt="Runaway Sock game screen" loading="lazy" decoding="async"><span class="t">Runaway Sock</span><span class="d">A runaway sock on the rooftops: jump chimneys, duck washing lines, score on close calls.</span></a></div></section>
+</main>
+<footer class="foot"><div class="foot-in"><span>© 2026 Shaad Dev Studio</span><a href="/games/originals">All original games</a><a href="/games">More free games</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact</a></div></footer>
+<script type="module" src="/games/drift-pair/game.js"></script>
+</body>
+</html>
