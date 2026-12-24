@@ -37,7 +37,9 @@ const PAGES: Record<string, { component: ComponentType; src?: string }> = {
   '/terms': { component: TermsOfService, src: 'src/pages/TermsOfService.tsx' },
 };
 
-export const PATHS = [...Object.keys(PAGES), ...gamesData.map((g) => g.path)];
+// Entries marked "static" are hand-written pages in public/games/<slug>/ (Shaad Dev Studio originals):
+// they are copied as-is by Vite and must not be overwritten by a prerendered React page.
+export const PATHS = [...Object.keys(PAGES), ...gamesData.filter((g) => !(g as { static?: boolean }).static).map((g) => g.path)];
 
 export async function render(path: string): Promise<{ html: string; src?: string }> {
   let page = PAGES[path];

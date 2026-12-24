@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T12:18:29.946Z",
+  "generatedAt": "2026-12-24T15:20:26.785Z",
   "baseUrl": "https://shaaddev.studio",
   "brand": {
     "name": "ShaadDev Studio",
@@ -8,7 +8,7 @@
     "logo": "https://shaaddev.studio/og-image.jpg",
     "icon": "https://shaaddev.studio/favicon.svg"
   },
-  "count": 59,
+  "count": 65,
   "categories": [
     "Calculators",
     "Design",
@@ -903,6 +903,96 @@
       "icon": "Target",
       "iconSlug": "target",
       "iconUrl": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/target.svg",
+      "color": "#0E9D52"
+    },
+    {
+      "id": "GAME-033",
+      "title": "Kettle Call",
+      "description": "Reflex game: tap each kettle the moment it whistles. Too soon or too late costs a life, and more kettles join as you score.",
+      "category": "Games",
+      "status": "New",
+      "isNew": true,
+      "isTrending": false,
+      "path": "/games/kettle-call",
+      "link": "https://shaaddev.studio/games/kettle-call",
+      "icon": "Zap",
+      "iconSlug": "zap",
+      "iconUrl": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/zap.svg",
+      "color": "#0E9D52"
+    },
+    {
+      "id": "GAME-034",
+      "title": "Stencil Pairs",
+      "description": "Card flip memory game: match each paper cut-out to the stencil it came from. Two matches in a row earn a peek.",
+      "category": "Games",
+      "status": "New",
+      "isNew": true,
+      "isTrending": false,
+      "path": "/games/stencil-pairs",
+      "link": "https://shaaddev.studio/games/stencil-pairs",
+      "icon": "Layers",
+      "iconSlug": "layers",
+      "iconUrl": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/layers.svg",
+      "color": "#0E9D52"
+    },
+    {
+      "id": "GAME-035",
+      "title": "Sum Rush",
+      "description": "Quick math game: tap tiles that add up to the target before 60 seconds run out. Go over and the extra carries on.",
+      "category": "Games",
+      "status": "New",
+      "isNew": true,
+      "isTrending": false,
+      "path": "/games/sum-rush",
+      "link": "https://shaaddev.studio/games/sum-rush",
+      "icon": "Target",
+      "iconSlug": "target",
+      "iconUrl": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/target.svg",
+      "color": "#0E9D52"
+    },
+    {
+      "id": "GAME-036",
+      "title": "Runaway Sock",
+      "description": "Endless runner across the rooftops: jump chimneys, duck under washing lines, and score more on close calls.",
+      "category": "Games",
+      "status": "New",
+      "isNew": true,
+      "isTrending": false,
+      "path": "/games/runaway-sock",
+      "link": "https://shaaddev.studio/games/runaway-sock",
+      "icon": "Boxes",
+      "iconSlug": "boxes",
+      "iconUrl": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/boxes.svg",
+      "color": "#0E9D52"
+    },
+    {
+      "id": "GAME-037",
+      "title": "Drift Pair",
+      "description": "Sliding logic puzzle: two stones slide at once on ice. Park one as a wall to stop the other on its mark.",
+      "category": "Games",
+      "status": "New",
+      "isNew": true,
+      "isTrending": false,
+      "path": "/games/drift-pair",
+      "link": "https://shaaddev.studio/games/drift-pair",
+      "icon": "Shuffle",
+      "iconSlug": "shuffle",
+      "iconUrl": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/shuffle.svg",
+      "color": "#0E9D52"
+    },
+    {
+      "id": "GAME-038",
+      "title": "Originals",
+      "description": "Our five original games on their own page: reflex, memory, a sum game, an endless runner and a logic puzzle.",
+      "category": "Games",
+      "status": "New",
+      "isNew": true,
+      "isTrending": false,
+      "path": "/games/originals",
+      "link": "https://shaaddev.studio/games/originals",
+      "icon": "Gamepad2",
+      "iconSlug": "gamepad2",
+      "iconUrl": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/gamepad2.svg",
       "color": "#0E9D52"
     }
   ]

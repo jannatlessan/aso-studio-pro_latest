@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import gamesData from '../data/games.json';
 import { GAME_ICON_MAP } from '../lib/gameIcons';
+import GameLink from './GameLink';
 
 /**
  * Three sibling games suggested under whichever game you are playing — same-genre first, then the
@@ -28,9 +28,9 @@ export default function RelatedGames({ currentPath }: { currentPath: string }) {
         {links.map((game) => {
           const Icon = GAME_ICON_MAP[game.icon];
           return (
-            <Link
+            <GameLink
               key={game.path}
-              to={game.path}
+              game={game}
               className="group p-4 rounded-2xl border border-black/10 bg-white hover:border-primary/30 hover:shadow-lg hover:shadow-black/5 transition-all"
             >
               <div className="w-9 h-9 rounded-lg bg-mint border border-primary/15 text-primary group-hover:bg-primary group-hover:text-white transition-colors inline-flex items-center justify-center mb-3">
@@ -43,7 +43,7 @@ export default function RelatedGames({ currentPath }: { currentPath: string }) {
               <span className="mt-3 inline-flex items-center gap-1 text-primary text-xs font-semibold group-hover:gap-1.5 transition-all">
                 Play <ChevronRight className="w-3 h-3" />
               </span>
-            </Link>
+            </GameLink>
           );
         })}
       </div>

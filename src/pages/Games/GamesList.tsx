@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ChevronRight, Gamepad2, Search } from 'lucide-react';
 import gsap from 'gsap';
 import Footer from '../../components/Footer';
@@ -7,6 +6,7 @@ import SEO from '../../components/SEO';
 import Nav from '../../components/Nav';
 import gamesData from '../../data/games.json';
 import { GAME_ICON_FALLBACK, GAME_ICON_MAP } from '../../lib/gameIcons';
+import GameLink from '../../components/GameLink';
 
 // Single source of truth for the games catalog lives in src/data/games.json; it also feeds the
 // public /tools.json "games" array consumed by the mobile app.
@@ -71,7 +71,7 @@ export default function GamesList() {
         <div className="space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mint border border-primary/15 text-xs font-medium text-primary w-fit">
             <Gamepad2 className="w-3.5 h-3.5" />
-            {games.length} free games
+            {games.filter((g) => g.genre !== 'Originals').length} free games
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             Mini <span className="text-primary">games.</span>
@@ -144,8 +144,8 @@ export default function GamesList() {
         {filteredGames.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-left">
             {filteredGames.map((game) => (
-              <Link
-                to={game.path}
+              <GameLink
+                game={game}
                 key={game.id}
                 className="block game-card group p-5 border border-black/10 rounded-2xl bg-white hover:border-primary/30 hover:shadow-lg hover:shadow-black/5 transition-all duration-300"
               >
@@ -179,7 +179,7 @@ export default function GamesList() {
                     </span>
                   </div>
                 </div>
-              </Link>
+              </GameLink>
             ))}
           </div>
         ) : (
