@@ -24,11 +24,11 @@
   "step": [
     {"@type": "HowToStep", "position": 1, "name": "Get your data file from the old app", "text": "Before the old app closes, use its Export option to save your records as an Excel or CSV file on your phone or in Google Drive. If you cannot find an export, contact the old app's support team and ask for a copy of your data as an Excel or CSV file."},
     {"@type": "HowToStep", "position": 2, "name": "Install IncomeMap", "text": "Install IncomeMap from Google Play.", "url": "https://play.google.com/store/apps/details?id=com.incomemap.budgettracker"},
-    {"@type": "HowToStep", "position": 3, "name": "Open Import", "text": "In IncomeMap, tap More at the bottom, then Import and export under Your data, then Import from file."},
+    {"@type": "HowToStep", "position": 3, "name": "Open Import", "text": "In IncomeMap, tap More at the bottom, then Import and export under Your data, then Import from file.", "image": ["https://shaaddev.studio/incomemap/import-guide/img/01-more.webp", "https://shaaddev.studio/incomemap/import-guide/img/02-import-export.webp"]},
     {"@type": "HowToStep", "position": 4, "name": "Pick your file", "text": "Choose the file from your phone or Google Drive in the file picker."},
-    {"@type": "HowToStep", "position": 5, "name": "Check the preview", "text": "On the screen 1 of 2 · Your file, check the rows, accounts and categories IncomeMap found and how your entries will look, then tap Continue."},
-    {"@type": "HowToStep", "position": 6, "name": "Import", "text": "On the screen 2 of 2 · Import, check the categories and new accounts, then tap Import rows."},
-    {"@type": "HowToStep", "position": 7, "name": "Check the result", "text": "The Imported screen shows the rows imported, new accounts and categories, and any rows left out. Tap Undo this import if something is wrong."}
+    {"@type": "HowToStep", "position": 5, "name": "Check the preview", "text": "On the screen 1 of 2 · Your file, check the rows, dates, categories, entries and transfers IncomeMap found and how your entries will look, then tap Continue.", "image": "https://shaaddev.studio/incomemap/import-guide/img/03-your-file.webp"},
+    {"@type": "HowToStep", "position": 6, "name": "Import", "text": "On the screen 2 of 2 · Import, check the categories and new accounts, then tap Import rows.", "image": "https://shaaddev.studio/incomemap/import-guide/img/04-import.webp"},
+    {"@type": "HowToStep", "position": 7, "name": "Check the result", "text": "The Imported screen shows the rows imported, new accounts and categories, and any rows left out. Tap Undo this import if something is wrong.", "image": ["https://shaaddev.studio/incomemap/import-guide/img/05-imported.webp", "https://shaaddev.studio/incomemap/import-guide/img/06-home.webp"]}
   ]
 }
 </script>
@@ -42,6 +42,12 @@ a{color:var(--link,var(--accent))}.meta{color:var(--muted);font-size:.9rem}
 nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0 1.5rem;padding-bottom:.8rem;border-bottom:1px solid var(--line);font-size:.95rem}
 ol li{margin:0 0 .7rem}ul li{margin:0 0 .4rem}
 .btn{display:inline-block;margin:.3rem 0;padding:.55rem 1rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}
+.step{display:grid;gap:1rem;align-items:start}.shots{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center;margin:.6rem 0 .4rem}
+figure.shot{margin:0;width:min(15rem,100%)}figure.shot img{display:block;width:100%;height:auto;border:7px solid #1d1d1f;border-radius:30px;background:#fafafa;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+figure.shot figcaption{color:var(--muted);font-size:.85rem;text-align:center;margin-top:.4rem}
+@media(prefers-color-scheme:dark){figure.shot img{border-color:#3a3a3e}}
+@media(min-width:44rem){.step{grid-template-columns:1fr auto}.shots{justify-content:flex-end;margin:0}figure.shot{width:13rem}}
+ol li{margin:0 0 1.6rem}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 </style>
 </head>
@@ -51,16 +57,17 @@ footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
 <p class="meta">For people who use Hysab Kytab (the app closes on 31 December 2026) or another money app. Last updated: 2026-12-25</p>
 <nav><a href="https://shaaddev.studio/incomemap/privacy">Privacy</a><a href="https://shaaddev.studio/incomemap/terms">Terms</a><a href="https://shaaddev.studio/incomemap/support">Support</a><a href="https://shaaddev.studio/incomemap/delete-account">Delete your data</a><a href="https://shaaddev.studio/incomemap/import-guide">Import guide</a></nav>
 <p>You can bring your old records into IncomeMap with one file. IncomeMap shows you everything before it saves anything. IncomeMap is an independent app and is not affiliated with Hysab Kytab or its makers.</p>
+<p class="meta">The pictures below are from the IncomeMap app with sample data.</p>
 
 <h2>Steps</h2>
 <ol>
 <li><strong>Get your data file from the old app.</strong> Do this before the old app closes. Open the old app and look for Export, Backup or Share data, often in Settings. Choose Excel or CSV and save the file to your phone or to Google Drive. If you cannot find an export, contact the old app's support team and ask for a copy of your data as an Excel or CSV file.</li>
 <li><strong>Install IncomeMap</strong> from Google Play.<br><a class="btn" href="https://play.google.com/store/apps/details?id=com.incomemap.budgettracker">Get IncomeMap on Google Play</a></li>
-<li><strong>Open Import.</strong> In IncomeMap, tap <strong>More</strong> at the bottom, then <strong>Import and export</strong> (under Your data), then <strong>Import from file</strong>.</li>
+<li><div class="step"><div><strong>Open Import.</strong> In IncomeMap, tap <strong>More</strong> at the bottom, then <strong>Import and export</strong> (under Your data), then <strong>Import from file</strong>.</div><div class="shots"><figure class="shot"><img src="img/01-more.webp" width="720" height="1600" loading="lazy" alt="IncomeMap More tab with Import and export under Your data"><figcaption>More tab</figcaption></figure><figure class="shot"><img src="img/02-import-export.webp" width="720" height="1600" loading="lazy" alt="IncomeMap Import and export screen with Import from file"><figcaption>Import and export</figcaption></figure></div></div></li>
 <li><strong>Pick your file</strong> from your phone or Google Drive.</li>
-<li><strong>Check the preview.</strong> The screen <em>1 of 2 · Your file</em> shows how many rows, accounts and categories were found, how your entries will look, and what was fixed for you (for example dates and amounts). If a column is wrong, you can change it here. Tap <strong>Continue</strong>.</li>
-<li><strong>Import.</strong> The screen <em>2 of 2 · Import</em> shows how your categories match yours and which new accounts will be added. Tap <strong>Import … rows</strong>.</li>
-<li><strong>Check what you got.</strong> Your accounts, each with its own balance, your categories and your entries are added. Paired transfer rows become transfers between accounts. If something looks wrong, tap <strong>Undo this import</strong>. You can also undo later under Recent imports in Import and export. Importing the same file again adds nothing new.</li>
+<li><div class="step"><div><strong>Check the preview.</strong> The screen <em>1 of 2 · Your file</em> shows how many rows and categories were found, the dates they cover, how many entries and transfers they make, how your entries will look, and what was fixed for you (for example dates and amounts). If something looks wrong, tap <strong>Adjust columns</strong>. Tap <strong>Continue</strong>.</div><div class="shots"><figure class="shot"><img src="img/03-your-file.webp" width="720" height="1600" loading="lazy" alt="IncomeMap import preview, 1 of 2 · Your file, showing 12 rows, 7 categories, 10 entries and 1 transfer"><figcaption>1 of 2 · Your file</figcaption></figure></div></div></li>
+<li><div class="step"><div><strong>Import.</strong> The screen <em>2 of 2 · Import</em> shows how your categories match yours and which new accounts will be added. Tap <strong>Import … rows</strong>.</div><div class="shots"><figure class="shot"><img src="img/04-import.webp" width="720" height="1600" loading="lazy" alt="IncomeMap 2 of 2 · Import screen with matched categories and the Import 12 rows button"><figcaption>2 of 2 · Import</figcaption></figure></div></div></li>
+<li><div class="step"><div><strong>Check what you got.</strong> Your accounts, each with its own balance, your categories and your entries are added. Paired transfer rows become transfers between accounts. If something looks wrong, tap <strong>Undo this import</strong>. You can also undo later under Recent imports in Import and export. Importing the same file again adds nothing new.</div><div class="shots"><figure class="shot"><img src="img/05-imported.webp" width="720" height="1600" loading="lazy" alt="IncomeMap Imported screen: 12 rows imported, 2 new accounts added, with Undo this import"><figcaption>Imported</figcaption></figure><figure class="shot"><img src="img/06-home.webp" width="720" height="1600" loading="lazy" alt="IncomeMap Home after the import, showing the imported entries"><figcaption>Home after import</figcaption></figure></div></div></li>
 </ol>
 
 <h2>Good to know</h2>
