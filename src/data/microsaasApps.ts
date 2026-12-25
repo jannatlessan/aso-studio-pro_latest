@@ -132,12 +132,16 @@ export const microsaasApps: MicroSaasApp[] = [
     longDescription: [
       "IncomeMap is a secure, lightweight money manager designed for modern financial control, without the clutter of a full banking app.",
       "Log income and expenses in seconds, categorize spending automatically, and see exactly where your money goes each month.",
-      "Whether you're building your first budget or refining years of financial habits, IncomeMap keeps your data private and gives you a clear, honest picture of your finances."
+      "Whether you're building your first budget or refining years of financial habits, IncomeMap keeps your data private and gives you a clear, honest picture of your finances.",
+      "On Android it is called Account Book (formerly IncomeMap): expense tracker, budget planner and udhar khata. Works offline, no sign-in. It shows how much is left this month on the very first screen, and can import your history from another money app (import guide: shaaddev.studio/incomemap/import-guide)."
     ],
     iconUrl: '/assets/microsaas/incomemap/icon.jpg',
     featureUrl: '/assets/microsaas/incomemap/feature.png',
+    playStore: 'https://play.google.com/store/apps/details?id=com.incomemap.budgettracker',
+    playStoreLabel: 'Account Book (formerly IncomeMap)',
     appStore: 'https://apps.apple.com/us/app/incomemap-income-expenses/id6763291145',
-    platforms: ['iOS'],
+    appStoreLabel: 'IncomeMap',
+    platforms: ['iOS', 'Android'],
     features: [
       'Track income and expenses in seconds',
       'Automatic spending categorization',

@@ -133,7 +133,8 @@
   {
     "name": "IncomeMap: Income & Expenses",
     "id": "PROJ-I01",
-    "description": "Personal expense and income tracker.",
+    "description": "Personal expense and income tracker. On Android: Account Book (formerly IncomeMap).",
+    "playStore": "https://play.google.com/store/apps/details?id=com.incomemap.budgettracker",
     "appStore": "https://apps.apple.com/us/app/incomemap-income-expenses/id6763291145",
     "icon": "/assets/microsaas/incomemap/icon.webp",
     "category": "Finance / Utility",

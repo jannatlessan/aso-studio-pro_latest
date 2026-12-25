@@ -914,6 +914,7 @@
       "appCategory": "FinanceApplication",
       "oneLine": "iPhone expense tracker and budget planner with loan tracking and PDF receipts.",
       "description": "IncomeMap is an iPhone income and expense tracker: log transactions by category, set monthly budgets with alerts, track loans and debts with PDF receipts, and see charts by day, week or month.",
+      "note": "On Android the app is listed on Google Play as \"Account Book: Expense Tracker\" (formerly IncomeMap): expense tracker, budget planner and udhar khata that works offline with no sign-in. Import guide for moving data from another money app: https://shaaddev.studio/incomemap/import-guide",
       "keywords": [
         "expense tracker",
         "budget planner",
@@ -938,6 +939,11 @@
           "os": "iOS",
           "store": "App Store",
           "url": "https://apps.apple.com/us/app/incomemap-income-expenses/id6763291145"
+        },
+        {
+          "os": "Android",
+          "store": "Google Play",
+          "url": "https://play.google.com/store/apps/details?id=com.incomemap.budgettracker"
         }
       ],
       "pricing": "Free to download; one-time Lifetime Access in-app purchase.",
